@@ -10,14 +10,19 @@ import {
   FileText,
   Link,
   Copy,
+  Sun,
+  Moon,
 } from "lucide-react"
 import { getApiHeaders, getApiUrl } from "@/lib/api"
+import { useTheme } from "@/components/theme-provider"
 
 interface Props {
   onInterviewSent: () => void
 }
 
 export function HRDashboard({ onInterviewSent }: Props) {
+  const { theme, setTheme } = useTheme()
+  const isDark = theme === "dark"
   const [candidateEmail, setCandidateEmail] = useState("")
   const [candidateName, setCandidateName] = useState("")
   const [role, setRole] = useState("General")
@@ -208,10 +213,10 @@ export function HRDashboard({ onInterviewSent }: Props) {
   const TIME_OPTIONS = [15, 20, 30, 45, 60]
 
   return (
-    <div className="flex min-h-screen flex-col bg-[radial-gradient(circle_at_top,_#eff6ff_0%,_#f8fbff_42%,_#ffffff_100%)] text-slate-900">
-      <header className="sticky top-0 z-20 flex items-center justify-between border-b border-sky-100 bg-white/92 px-3 py-3 shadow-[0_1px_8px_rgba(15,23,42,0.04)] backdrop-blur-md sm:px-6 lg:px-8">
+    <div className="flex min-h-screen flex-col bg-[radial-gradient(circle_at_top,_#eff6ff_0%,_#f8fbff_42%,_#ffffff_100%)] text-slate-900 dark:bg-[radial-gradient(circle_at_top,_#0b1220_0%,_#0a0f1a_42%,_#05070d_100%)] dark:text-slate-100">
+      <header className="sticky top-0 z-20 flex items-center justify-between border-b border-sky-100 bg-white/92 px-3 py-3 shadow-[0_1px_8px_rgba(15,23,42,0.04)] backdrop-blur-md sm:px-6 lg:px-8 dark:border-slate-800 dark:bg-slate-900/92">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 items-center rounded-xl border border-sky-100 bg-sky-50/70 px-3">
+          <div className="flex h-10 items-center rounded-xl border border-sky-100 bg-white px-3 dark:border-slate-700">
             <img
               src="/logo-light.png"
               alt="CognitiveScreen AI"
@@ -220,28 +225,45 @@ export function HRDashboard({ onInterviewSent }: Props) {
           </div>
         </div>
 
-        <div
-          className="hidden items-center gap-2 border border-sky-100 bg-sky-50 px-4 py-1.5 text-xs text-slate-600 sm:flex"
-          style={{ borderRadius: "9px" }}
-        >
-          <span className="size-2 animate-pulse rounded-full bg-emerald-500" />
-          System Online
+        <div className="flex items-center gap-2">
+          <div
+            className="hidden items-center gap-2 border border-sky-100 bg-sky-50 px-4 py-1.5 text-xs text-slate-600 sm:flex dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+            style={{ borderRadius: "12px" }}
+          >
+            <span className="size-2 animate-pulse rounded-full bg-emerald-500" />
+            System Online
+          </div>
+          <button
+            type="button"
+            onClick={() => setTheme(isDark ? "light" : "dark")}
+            aria-label={
+              isDark ? "Switch to light theme" : "Switch to dark theme"
+            }
+            className="flex h-8 w-8 items-center justify-center border border-sky-100 bg-sky-50 text-slate-600 transition-colors hover:bg-sky-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+            style={{ borderRadius: "12px" }}
+          >
+            {isDark ? (
+              <Sun className="size-4" />
+            ) : (
+              <Moon className="size-4" />
+            )}
+          </button>
         </div>
       </header>
 
       <div className="flex-1 overflow-y-auto">
         <div className="w-full p-2.5 lg:grid lg:grid-cols-[43%_31%_25%] lg:items-stretch lg:gap-2.5">
           <div className="w-full lg:sticky lg:top-2 lg:h-[calc(100vh-96px)]">
-            <div className="h-full scrollbar-none overflow-y-auto rounded-3xl border border-sky-100 bg-white/95 p-4 shadow-[0_24px_80px_rgba(59,130,246,0.12)] sm:p-5 lg:p-6">
+            <div className="h-full scrollbar-none overflow-y-auto rounded-3xl border border-sky-100 bg-white/95 p-4 shadow-[0_24px_80px_rgba(59,130,246,0.12)] sm:p-5 lg:p-6 dark:border-slate-800 dark:bg-slate-900/95 dark:shadow-[0_24px_80px_rgba(0,0,0,0.4)]">
               <div className="mb-6 flex items-start gap-3 sm:items-center">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-sky-200 bg-sky-100">
-                  <Send className="size-5 text-sky-600" />
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-sky-200 bg-sky-100 dark:border-sky-800/60 dark:bg-sky-950/40">
+                  <Send className="size-5 text-sky-600 dark:text-sky-400" />
                 </div>
                 <div>
-                  <h2 className="text-base font-bold text-slate-900">
+                  <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
                     Create Interview
                   </h2>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
                     Configure AI interview with JD, resume, rounds and timing
                   </p>
                 </div>
@@ -250,33 +272,33 @@ export function HRDashboard({ onInterviewSent }: Props) {
               <div className="flex flex-col gap-4">
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                   <div>
-                    <label className="mb-1.5 block text-[10px] font-bold tracking-widest text-slate-500 uppercase">
+                    <label className="mb-1.5 block text-[10px] font-bold tracking-widest text-slate-500 uppercase dark:text-slate-400">
                       Candidate Name
                     </label>
                     <div className="relative">
-                      <User className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-slate-400" />
+                      <User className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-slate-400 dark:text-slate-500" />
                       <input
                         type="text"
                         value={candidateName}
                         onChange={(e) => setCandidateName(e.target.value)}
                         placeholder="e.g. Manideep Kumar"
-                        className="w-full rounded-xl border border-slate-200 bg-white py-3 pr-4 pl-10 text-sm text-slate-800 transition-all outline-none placeholder:text-slate-400 focus:border-sky-400 focus:ring-4 focus:ring-sky-100"
+                        className="w-full rounded-xl border border-slate-200 bg-white py-3 pr-4 pl-10 text-sm text-slate-800 transition-all outline-none placeholder:text-slate-400 focus:border-sky-400 focus:ring-4 focus:ring-sky-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-sky-500 dark:focus:ring-sky-900/40"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="mb-1.5 block text-[10px] font-bold tracking-widest text-slate-500 uppercase">
+                    <label className="mb-1.5 block text-[10px] font-bold tracking-widest text-slate-500 uppercase dark:text-slate-400">
                       Candidate Email
                     </label>
                     <div className="relative">
-                      <Mail className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-slate-400" />
+                      <Mail className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-slate-400 dark:text-slate-500" />
                       <input
                         type="email"
                         value={candidateEmail}
                         onChange={(e) => setCandidateEmail(e.target.value)}
                         placeholder="candidate@example.com"
-                        className="w-full rounded-xl border border-slate-200 bg-white py-3 pr-4 pl-10 text-sm text-slate-800 transition-all outline-none placeholder:text-slate-400 focus:border-sky-400 focus:ring-4 focus:ring-sky-100"
+                        className="w-full rounded-xl border border-slate-200 bg-white py-3 pr-4 pl-10 text-sm text-slate-800 transition-all outline-none placeholder:text-slate-400 focus:border-sky-400 focus:ring-4 focus:ring-sky-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-sky-500 dark:focus:ring-sky-900/40"
                       />
                     </div>
                   </div>
@@ -284,15 +306,15 @@ export function HRDashboard({ onInterviewSent }: Props) {
 
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                   <div>
-                    <label className="mb-1.5 block text-[10px] font-bold tracking-widest text-slate-500 uppercase">
+                    <label className="mb-1.5 block text-[10px] font-bold tracking-widest text-slate-500 uppercase dark:text-slate-400">
                       Interview Role
                     </label>
                     <div className="relative">
-                      <Briefcase className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-slate-400" />
+                      <Briefcase className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-slate-400 dark:text-slate-500" />
                       <select
                         value={role}
                         onChange={(e) => setRole(e.target.value)}
-                        className="w-full appearance-none rounded-xl border border-slate-200 bg-white py-3 pr-4 pl-10 text-sm text-slate-800 transition-all outline-none focus:border-sky-400 focus:ring-4 focus:ring-sky-100"
+                        className="w-full appearance-none rounded-xl border border-slate-200 bg-white py-3 pr-4 pl-10 text-sm text-slate-800 transition-all outline-none focus:border-sky-400 focus:ring-4 focus:ring-sky-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:border-sky-500 dark:focus:ring-sky-900/40"
                       >
                         {ROLES.map((r) => (
                           <option key={r} value={r}>
@@ -304,7 +326,7 @@ export function HRDashboard({ onInterviewSent }: Props) {
                   </div>
 
                   <div>
-                    <label className="mb-1.5 block text-[10px] font-bold tracking-widest text-slate-500 uppercase">
+                    <label className="mb-1.5 block text-[10px] font-bold tracking-widest text-slate-500 uppercase dark:text-slate-400">
                       Interview Duration
                     </label>
                     <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
@@ -315,7 +337,7 @@ export function HRDashboard({ onInterviewSent }: Props) {
                           className={`rounded-lg border py-2.5 text-xs font-bold transition-all ${
                             timeMinutes === t
                               ? "border-sky-600 bg-sky-600 text-white shadow-sm"
-                              : "border-slate-200 bg-white text-slate-500 hover:border-sky-200 hover:text-sky-700"
+                              : "border-slate-200 bg-white text-slate-500 hover:border-sky-200 hover:text-sky-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400 dark:hover:border-sky-700 dark:hover:text-sky-400"
                           }`}
                         >
                           {t}m
@@ -326,7 +348,7 @@ export function HRDashboard({ onInterviewSent }: Props) {
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-[10px] font-bold tracking-widest text-slate-500 uppercase">
+                  <label className="mb-2 block text-[10px] font-bold tracking-widest text-slate-500 uppercase dark:text-slate-400">
                     Interview Rounds
                   </label>
                   <div className="grid grid-cols-2 gap-1.5">
@@ -336,15 +358,15 @@ export function HRDashboard({ onInterviewSent }: Props) {
                         onClick={() => toggleRound(r.key)}
                         className={`flex items-center gap-2 rounded-lg border p-1.5 text-left transition-all ${
                           selectedRounds.includes(r.key)
-                            ? `${r.activeClass} shadow-sm`
-                            : "border-slate-200 bg-slate-50"
+                            ? `${r.activeClass} shadow-sm dark:border-sky-800/60 dark:bg-sky-950/30`
+                            : "border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-800/60"
                         }`}
                       >
                         <div
                           className={`flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded border ${
                             selectedRounds.includes(r.key)
-                              ? r.iconClass
-                              : "border-slate-300 bg-white"
+                              ? `${r.iconClass} dark:border-sky-500 dark:bg-sky-500`
+                              : "border-slate-300 bg-white dark:border-slate-600 dark:bg-slate-800"
                           }`}
                         >
                           {selectedRounds.includes(r.key) && (
@@ -352,10 +374,10 @@ export function HRDashboard({ onInterviewSent }: Props) {
                           )}
                         </div>
                         <div className="min-w-0">
-                          <p className="truncate text-[11px] font-semibold text-slate-800">
+                          <p className="truncate text-[11px] font-semibold text-slate-800 dark:text-slate-200">
                             {r.label}
                           </p>
-                          <p className="truncate text-[9px] text-slate-500">
+                          <p className="truncate text-[9px] text-slate-500 dark:text-slate-400">
                             {r.desc}
                           </p>
                         </div>
@@ -366,7 +388,7 @@ export function HRDashboard({ onInterviewSent }: Props) {
 
                 {selectedRounds.includes("jd") && (
                   <div>
-                    <label className="mb-1.5 block text-[10px] font-bold tracking-widest text-slate-500 uppercase">
+                    <label className="mb-1.5 block text-[10px] font-bold tracking-widest text-slate-500 uppercase dark:text-slate-400">
                       <FileText className="mr-1 inline size-3" />
                       Job Description
                     </label>
@@ -375,14 +397,14 @@ export function HRDashboard({ onInterviewSent }: Props) {
                       onChange={(e) => setJobDescription(e.target.value)}
                       placeholder="Paste the job description here... AI will generate technical questions from this."
                       rows={4}
-                      className="w-full resize-none rounded-xl border border-slate-200 bg-white p-3 text-xs text-slate-800 transition-all outline-none placeholder:text-slate-400 focus:border-sky-400 focus:ring-4 focus:ring-sky-100"
+                      className="w-full resize-none rounded-xl border border-slate-200 bg-white p-3 text-xs text-slate-800 transition-all outline-none placeholder:text-slate-400 focus:border-sky-400 focus:ring-4 focus:ring-sky-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-sky-500 dark:focus:ring-sky-900/40"
                     />
                   </div>
                 )}
 
                 {selectedRounds.includes("resume") && (
                   <div>
-                    <label className="mb-1.5 block text-[10px] font-bold tracking-widest text-slate-500 uppercase">
+                    <label className="mb-1.5 block text-[10px] font-bold tracking-widest text-slate-500 uppercase dark:text-slate-400">
                       <FileText className="mr-1 inline size-3" />
                       Resume Text
                     </label>
@@ -391,13 +413,13 @@ export function HRDashboard({ onInterviewSent }: Props) {
                       onChange={(e) => setResumeText(e.target.value)}
                       placeholder="Paste the candidate's resume text here... AI will generate probing questions from this."
                       rows={4}
-                      className="w-full resize-none rounded-xl border border-slate-200 bg-white p-3 text-xs text-slate-800 transition-all outline-none placeholder:text-slate-400 focus:border-sky-400 focus:ring-4 focus:ring-sky-100"
+                      className="w-full resize-none rounded-xl border border-slate-200 bg-white p-3 text-xs text-slate-800 transition-all outline-none placeholder:text-slate-400 focus:border-sky-400 focus:ring-4 focus:ring-sky-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-sky-500 dark:focus:ring-sky-900/40"
                     />
                   </div>
                 )}
 
                 <div>
-                  <label className="mb-1.5 block text-[10px] font-bold tracking-widest text-slate-500 uppercase">
+                  <label className="mb-1.5 block text-[10px] font-bold tracking-widest text-slate-500 uppercase dark:text-slate-400">
                     <Link className="mr-1 inline size-3" />
                     Webhook URL (optional)
                   </label>
@@ -406,9 +428,9 @@ export function HRDashboard({ onInterviewSent }: Props) {
                     value={webhookUrl}
                     onChange={(e) => setWebhookUrl(e.target.value)}
                     placeholder="https://your-app.com/api/interview-results"
-                    className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs text-slate-800 transition-all outline-none placeholder:text-slate-400 focus:border-sky-400 focus:ring-4 focus:ring-sky-100"
+                    className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs text-slate-800 transition-all outline-none placeholder:text-slate-400 focus:border-sky-400 focus:ring-4 focus:ring-sky-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-sky-500 dark:focus:ring-sky-900/40"
                   />
-                  <p className="mt-1 text-[9px] text-slate-500">
+                  <p className="mt-1 text-[9px] text-slate-500 dark:text-slate-400">
                     Results will be posted to this URL when the interview
                     completes
                   </p>
@@ -422,7 +444,7 @@ export function HRDashboard({ onInterviewSent }: Props) {
                     !candidateName ||
                     selectedRounds.length === 0
                   }
-                  className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 py-3.5 text-sm font-bold text-white shadow-lg shadow-sky-200 transition-all hover:from-sky-700 hover:to-blue-700 disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none"
+                  className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 py-3.5 text-sm font-bold text-white shadow-lg shadow-sky-200 transition-all hover:from-sky-700 hover:to-blue-700 disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none dark:shadow-sky-950/40 dark:disabled:bg-slate-800 dark:disabled:text-slate-500"
                 >
                   {sending ? (
                     <>
@@ -442,18 +464,18 @@ export function HRDashboard({ onInterviewSent }: Props) {
 
           <div className="mt-6 flex h-full w-full flex-col gap-2.5 lg:mt-0">
             {result && result.ok && result.interviewId ? (
-              <div className="flex flex-col gap-3 rounded-3xl border border-emerald-200 bg-emerald-50 p-4 text-xs shadow-[0_24px_80px_rgba(16,185,129,0.12)] sm:p-5 lg:p-6">
-                <div className="flex items-center gap-2 font-medium text-emerald-700">
-                  <CheckCircle className="size-4 text-emerald-600" />
+              <div className="flex flex-col gap-3 rounded-3xl border border-emerald-200 bg-emerald-50 p-4 text-xs shadow-[0_24px_80px_rgba(16,185,129,0.12)] sm:p-5 lg:p-6 dark:border-emerald-800/50 dark:bg-emerald-950/30 dark:shadow-[0_24px_80px_rgba(0,0,0,0.35)]">
+                <div className="flex items-center gap-2 font-medium text-emerald-700 dark:text-emerald-400">
+                  <CheckCircle className="size-4 text-emerald-600 dark:text-emerald-400" />
                   <span>{result.msg}</span>
                 </div>
 
-                <div className="flex flex-col gap-3 rounded-lg border border-slate-200 bg-white p-3 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col gap-3 rounded-lg border border-slate-200 bg-white p-3 sm:flex-row sm:items-center sm:justify-between dark:border-slate-700 dark:bg-slate-800">
                   <div>
-                    <span className="text-[9px] tracking-wider text-slate-500 uppercase">
+                    <span className="text-[9px] tracking-wider text-slate-500 uppercase dark:text-slate-400">
                       Interview ID
                     </span>
-                    <p className="font-mono text-sm font-bold text-sky-700">
+                    <p className="font-mono text-sm font-bold text-sky-700 dark:text-sky-400">
                       {result.interviewId}
                     </p>
                   </div>
@@ -464,23 +486,23 @@ export function HRDashboard({ onInterviewSent }: Props) {
                         "id-" + result.interviewId
                       )
                     }
-                    className="self-end rounded-lg p-1.5 transition-colors hover:bg-slate-100 sm:self-auto"
+                    className="self-end rounded-lg p-1.5 transition-colors hover:bg-slate-100 sm:self-auto dark:hover:bg-slate-700"
                   >
                     {copiedId === "id-" + result.interviewId ? (
-                      <CheckCircle className="size-4 text-emerald-600" />
+                      <CheckCircle className="size-4 text-emerald-600 dark:text-emerald-400" />
                     ) : (
-                      <Copy className="size-4 text-slate-500" />
+                      <Copy className="size-4 text-slate-500 dark:text-slate-400" />
                     )}
                   </button>
                 </div>
 
                 {result.otp && (
-                  <div className="flex flex-col gap-3 rounded-lg border border-slate-200 bg-white p-3 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex flex-col gap-3 rounded-lg border border-slate-200 bg-white p-3 sm:flex-row sm:items-center sm:justify-between dark:border-slate-700 dark:bg-slate-800">
                     <div>
-                      <span className="text-[9px] tracking-wider text-slate-500 uppercase">
+                      <span className="text-[9px] tracking-wider text-slate-500 uppercase dark:text-slate-400">
                         OTP Code
                       </span>
-                      <p className="font-mono text-lg font-bold tracking-widest text-emerald-600">
+                      <p className="font-mono text-lg font-bold tracking-widest text-emerald-600 dark:text-emerald-400">
                         {result.otp}
                       </p>
                     </div>
@@ -488,24 +510,24 @@ export function HRDashboard({ onInterviewSent }: Props) {
                       onClick={() =>
                         copyToClipboard(result.otp!, "otp-" + result.otp)
                       }
-                      className="self-end rounded-lg p-1.5 transition-colors hover:bg-slate-100 sm:self-auto"
+                      className="self-end rounded-lg p-1.5 transition-colors hover:bg-slate-100 sm:self-auto dark:hover:bg-slate-700"
                     >
                       {copiedId === "otp-" + result.otp ? (
-                        <CheckCircle className="size-4 text-emerald-600" />
+                        <CheckCircle className="size-4 text-emerald-600 dark:text-emerald-400" />
                       ) : (
-                        <Copy className="size-4 text-slate-500" />
+                        <Copy className="size-4 text-slate-500 dark:text-slate-400" />
                       )}
                     </button>
                   </div>
                 )}
 
                 {result.link && (
-                  <div className="flex flex-col gap-3 rounded-lg border border-slate-200 bg-white p-3 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex flex-col gap-3 rounded-lg border border-slate-200 bg-white p-3 sm:flex-row sm:items-center sm:justify-between dark:border-slate-700 dark:bg-slate-800">
                     <div className="min-w-0 flex-1">
-                      <span className="text-[9px] tracking-wider text-slate-500 uppercase">
+                      <span className="text-[9px] tracking-wider text-slate-500 uppercase dark:text-slate-400">
                         Interview Link
                       </span>
-                      <p className="font-mono text-[10px] break-all text-sky-700 sm:truncate">
+                      <p className="font-mono text-[10px] break-all text-sky-700 sm:truncate dark:text-sky-400">
                         {result.link}
                       </p>
                     </div>
@@ -516,93 +538,93 @@ export function HRDashboard({ onInterviewSent }: Props) {
                           "link-" + result.interviewId
                         )
                       }
-                      className="self-end rounded-lg p-1.5 transition-colors hover:bg-slate-100 sm:ml-2 sm:self-auto"
+                      className="self-end rounded-lg p-1.5 transition-colors hover:bg-slate-100 sm:ml-2 sm:self-auto dark:hover:bg-slate-700"
                     >
                       {copiedId === "link-" + result.interviewId ? (
-                        <CheckCircle className="size-4 text-emerald-600" />
+                        <CheckCircle className="size-4 text-emerald-600 dark:text-emerald-400" />
                       ) : (
-                        <Copy className="size-4 text-slate-500" />
+                        <Copy className="size-4 text-slate-500 dark:text-slate-400" />
                       )}
                     </button>
                   </div>
                 )}
               </div>
             ) : result && !result.ok ? (
-              <div className="flex flex-col gap-3 rounded-3xl border border-red-200 bg-red-50 p-4 text-xs text-red-600 shadow-[0_24px_80px_rgba(239,68,68,0.1)] sm:p-5 lg:p-6">
+              <div className="flex flex-col gap-3 rounded-3xl border border-red-200 bg-red-50 p-4 text-xs text-red-600 shadow-[0_24px_80px_rgba(239,68,68,0.1)] sm:p-5 lg:p-6 dark:border-red-800/50 dark:bg-red-950/30 dark:text-red-400 dark:shadow-[0_24px_80px_rgba(0,0,0,0.35)]">
                 <div className="flex items-center gap-2 font-medium">
                   <AlertCircle className="size-4" />
                   <span>{result.msg}</span>
                 </div>
               </div>
             ) : (
-              <div className="flex flex-col gap-3 rounded-3xl border border-slate-200 bg-slate-50/70 p-4 text-xs opacity-70 shadow-[0_24px_80px_rgba(148,163,184,0.08)] sm:p-5 lg:p-6">
-                <div className="flex items-center gap-2 font-medium text-slate-400">
-                  <CheckCircle className="size-4 text-slate-300" />
+              <div className="flex flex-col gap-3 rounded-3xl border border-slate-200 bg-slate-50/70 p-4 text-xs opacity-70 shadow-[0_24px_80px_rgba(148,163,184,0.08)] sm:p-5 lg:p-6 dark:border-slate-800 dark:bg-slate-900/60 dark:shadow-[0_24px_80px_rgba(0,0,0,0.3)]">
+                <div className="flex items-center gap-2 font-medium text-slate-400 dark:text-slate-500">
+                  <CheckCircle className="size-4 text-slate-300 dark:text-slate-600" />
                   <span>No interview created yet</span>
                 </div>
 
-                <div className="flex flex-col gap-3 rounded-lg border border-dashed border-slate-300 bg-white/60 p-3 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col gap-3 rounded-lg border border-dashed border-slate-300 bg-white/60 p-3 sm:flex-row sm:items-center sm:justify-between dark:border-slate-700 dark:bg-slate-800/40">
                   <div>
-                    <span className="text-[9px] tracking-wider text-slate-400 uppercase">
+                    <span className="text-[9px] tracking-wider text-slate-400 uppercase dark:text-slate-500">
                       Interview ID
                     </span>
-                    <p className="font-mono text-sm font-bold text-slate-300">
+                    <p className="font-mono text-sm font-bold text-slate-300 dark:text-slate-600">
                       —
                     </p>
                   </div>
-                  <Copy className="size-4 text-slate-300" />
+                  <Copy className="size-4 text-slate-300 dark:text-slate-600" />
                 </div>
 
-                <div className="flex flex-col gap-3 rounded-lg border border-dashed border-slate-300 bg-white/60 p-3 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col gap-3 rounded-lg border border-dashed border-slate-300 bg-white/60 p-3 sm:flex-row sm:items-center sm:justify-between dark:border-slate-700 dark:bg-slate-800/40">
                   <div>
-                    <span className="text-[9px] tracking-wider text-slate-400 uppercase">
+                    <span className="text-[9px] tracking-wider text-slate-400 uppercase dark:text-slate-500">
                       OTP Code
                     </span>
-                    <p className="font-mono text-lg font-bold tracking-widest text-slate-300">
+                    <p className="font-mono text-lg font-bold tracking-widest text-slate-300 dark:text-slate-600">
                       ------
                     </p>
                   </div>
-                  <Copy className="size-4 text-slate-300" />
+                  <Copy className="size-4 text-slate-300 dark:text-slate-600" />
                 </div>
 
-                <div className="flex flex-col gap-3 rounded-lg border border-dashed border-slate-300 bg-white/60 p-3 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col gap-3 rounded-lg border border-dashed border-slate-300 bg-white/60 p-3 sm:flex-row sm:items-center sm:justify-between dark:border-slate-700 dark:bg-slate-800/40">
                   <div className="min-w-0 flex-1">
-                    <span className="text-[9px] tracking-wider text-slate-400 uppercase">
+                    <span className="text-[9px] tracking-wider text-slate-400 uppercase dark:text-slate-500">
                       Interview Link
                     </span>
-                    <p className="font-mono text-[10px] text-slate-300">
+                    <p className="font-mono text-[10px] text-slate-300 dark:text-slate-600">
                       Will appear here after creation
                     </p>
                   </div>
-                  <Copy className="size-4 text-slate-300" />
+                  <Copy className="size-4 text-slate-300 dark:text-slate-600" />
                 </div>
               </div>
             )}
-            <div className="flex-1 rounded-3xl border border-sky-100 bg-white/95 p-4 shadow-[0_24px_80px_rgba(59,130,246,0.12)] sm:p-5 lg:p-6">
+            <div className="flex-1 rounded-3xl border border-sky-100 bg-white/95 p-4 shadow-[0_24px_80px_rgba(59,130,246,0.12)] sm:p-5 lg:p-6 dark:border-slate-800 dark:bg-slate-900/95 dark:shadow-[0_24px_80px_rgba(0,0,0,0.35)]">
               {result?.ok && result.link ? (
                 <div className="flex flex-col gap-4">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-sky-200 bg-sky-100">
-                      <Mail className="size-4 text-sky-600" />
+                    <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-sky-200 bg-sky-100 dark:border-sky-800/60 dark:bg-sky-950/40">
+                      <Mail className="size-4 text-sky-600 dark:text-sky-400" />
                     </div>
                     <div>
-                      <p className="text-[9px] font-bold tracking-[0.22em] text-sky-600 uppercase">
+                      <p className="text-[9px] font-bold tracking-[0.22em] text-sky-600 uppercase dark:text-sky-400">
                         Email Delivery
                       </p>
-                      <h4 className="text-[13px] font-bold text-slate-900">
+                      <h4 className="text-[13px] font-bold text-slate-900 dark:text-slate-100">
                         Send Interview Email
                       </h4>
                     </div>
                   </div>
 
-                  <div className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5">
-                    <p className="text-[9px] font-bold tracking-wider text-slate-400 uppercase">
+                  <div className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 dark:border-slate-700 dark:bg-slate-800/60">
+                    <p className="text-[9px] font-bold tracking-wider text-slate-400 uppercase dark:text-slate-500">
                       Recipient
                     </p>
-                    <p className="mt-0.5 truncate text-xs font-semibold text-slate-700">
+                    <p className="mt-0.5 truncate text-xs font-semibold text-slate-700 dark:text-slate-300">
                       {candidateName}
                     </p>
-                    <p className="truncate text-[10px] text-slate-500">
+                    <p className="truncate text-[10px] text-slate-500 dark:text-slate-400">
                       {candidateEmail}
                     </p>
                   </div>
@@ -610,7 +632,7 @@ export function HRDashboard({ onInterviewSent }: Props) {
                   <button
                     onClick={handleSendMail}
                     disabled={sendingMail}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 py-3 text-xs font-bold text-white shadow-md shadow-sky-200/70 transition-all hover:from-sky-700 hover:to-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 py-3 text-xs font-bold text-white shadow-md shadow-sky-200/70 transition-all hover:from-sky-700 hover:to-blue-700 disabled:cursor-not-allowed disabled:opacity-60 dark:shadow-sky-950/40"
                   >
                     {sendingMail ? (
                       <>
@@ -629,12 +651,12 @@ export function HRDashboard({ onInterviewSent }: Props) {
                     <div
                       className={`flex items-center gap-2 rounded-xl border p-3 text-[11px] font-medium ${
                         mailResult.ok
-                          ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-                          : "border-red-200 bg-red-50 text-red-600"
+                          ? "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-800/50 dark:bg-emerald-950/30 dark:text-emerald-400"
+                          : "border-red-200 bg-red-50 text-red-600 dark:border-red-800/50 dark:bg-red-950/30 dark:text-red-400"
                       }`}
                     >
                       {mailResult.ok ? (
-                        <CheckCircle className="size-4 shrink-0 text-emerald-600" />
+                        <CheckCircle className="size-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
                       ) : (
                         <AlertCircle className="size-4 shrink-0" />
                       )}
@@ -645,31 +667,31 @@ export function HRDashboard({ onInterviewSent }: Props) {
               ) : (
                 <div className="flex flex-col gap-4 opacity-60">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-slate-100">
-                      <Mail className="size-4 text-slate-400" />
+                    <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-slate-100 dark:border-slate-700 dark:bg-slate-800">
+                      <Mail className="size-4 text-slate-400 dark:text-slate-500" />
                     </div>
                     <div>
-                      <p className="text-[9px] font-bold tracking-[0.22em] text-slate-400 uppercase">
+                      <p className="text-[9px] font-bold tracking-[0.22em] text-slate-400 uppercase dark:text-slate-500">
                         Email Delivery
                       </p>
-                      <h4 className="text-[13px] font-bold text-slate-400">
+                      <h4 className="text-[13px] font-bold text-slate-400 dark:text-slate-500">
                         Send Interview Email
                       </h4>
                     </div>
                   </div>
 
-                  <div className="rounded-xl border border-dashed border-slate-200 bg-slate-50 px-3 py-2.5">
-                    <p className="text-[9px] font-bold tracking-wider text-slate-400 uppercase">
+                  <div className="rounded-xl border border-dashed border-slate-200 bg-slate-50 px-3 py-2.5 dark:border-slate-700 dark:bg-slate-800/40">
+                    <p className="text-[9px] font-bold tracking-wider text-slate-400 uppercase dark:text-slate-500">
                       Recipient
                     </p>
-                    <p className="mt-0.5 text-xs font-medium text-slate-400">
+                    <p className="mt-0.5 text-xs font-medium text-slate-400 dark:text-slate-500">
                       Create an interview first to enable sending
                     </p>
                   </div>
 
                   <button
                     disabled
-                    className="flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-xl bg-slate-200 py-3 text-xs font-bold text-slate-400"
+                    className="flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-xl bg-slate-200 py-3 text-xs font-bold text-slate-400 dark:bg-slate-800 dark:text-slate-500"
                   >
                     <Mail className="size-4" />
                     Send via Email
@@ -680,17 +702,17 @@ export function HRDashboard({ onInterviewSent }: Props) {
           </div>
 
           <div className="mt-6 w-full lg:sticky lg:top-2 lg:mt-0 lg:h-[calc(100vh-96px)]">
-            <div className="h-full scrollbar-none overflow-y-auto rounded-3xl border border-sky-100 bg-white/95 p-4 shadow-[0_24px_60px_rgba(148,163,184,0.12)] sm:p-5 lg:p-6">
-              <h3 className="mb-3 flex items-center gap-1.5 text-[13px] font-bold text-slate-800">
-                <Mail className="size-3.5 text-sky-600" />
+            <div className="h-full scrollbar-none overflow-y-auto rounded-3xl border border-sky-100 bg-white/95 p-4 shadow-[0_24px_60px_rgba(148,163,184,0.12)] sm:p-5 lg:p-6 dark:border-slate-800 dark:bg-slate-900/95 dark:shadow-[0_24px_60px_rgba(0,0,0,0.3)]">
+              <h3 className="mb-3 flex items-center gap-1.5 text-[13px] font-bold text-slate-800 dark:text-slate-200">
+                <Mail className="size-3.5 text-sky-600 dark:text-sky-400" />
                 Created Interviews
               </h3>
               {sentList.length === 0 ? (
-                <div className="rounded-xl border border-dashed border-sky-100 bg-slate-50/80 px-5 py-8 text-center">
-                  <p className="text-[12px] font-semibold text-slate-600">
+                <div className="rounded-xl border border-dashed border-sky-100 bg-slate-50/80 px-5 py-8 text-center dark:border-slate-700 dark:bg-slate-800/40">
+                  <p className="text-[12px] font-semibold text-slate-600 dark:text-slate-400">
                     No interviews created yet
                   </p>
-                  <p className="mt-1.5 text-[10px] leading-relaxed text-slate-400">
+                  <p className="mt-1.5 text-[10px] leading-relaxed text-slate-400 dark:text-slate-500">
                     Interview records, links, and OTP details will appear here.
                   </p>
                 </div>
@@ -699,28 +721,28 @@ export function HRDashboard({ onInterviewSent }: Props) {
                   {sentList.map((s, i) => (
                     <div
                       key={i}
-                      className="rounded-xl border border-slate-200 bg-slate-50 p-3"
+                      className="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-800/60"
                     >
                       <div className="mb-1 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-                        <p className="text-xs font-semibold text-slate-800">
+                        <p className="text-xs font-semibold text-slate-800 dark:text-slate-200">
                           {s.name}
                         </p>
-                        <span className="text-[10px] text-slate-500">
+                        <span className="text-[10px] text-slate-500 dark:text-slate-400">
                           {s.time}
                         </span>
                       </div>
-                      <p className="mb-2 text-[10px] break-all text-slate-500">
+                      <p className="mb-2 text-[10px] break-all text-slate-500 dark:text-slate-400">
                         {s.email}
                       </p>
                       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                        <span className="font-mono text-[9px] break-all text-sky-700">
+                        <span className="font-mono text-[9px] break-all text-sky-700 dark:text-sky-400">
                           ID: {s.id}
                         </span>
                         <button
                           onClick={() =>
                             copyToClipboard(s.link, "hist-" + s.id)
                           }
-                          className="flex items-center gap-1 self-start text-[9px] text-sky-600 hover:text-sky-700"
+                          className="flex items-center gap-1 self-start text-[9px] text-sky-600 hover:text-sky-700 dark:text-sky-400 dark:hover:text-sky-300"
                         >
                           {copiedId === "hist-" + s.id ? (
                             <>
@@ -738,13 +760,13 @@ export function HRDashboard({ onInterviewSent }: Props) {
                 </div>
               )}
 
-              <div className="my-5 h-px bg-gradient-to-r from-transparent via-sky-100 to-transparent" />
+              <div className="my-5 h-px bg-gradient-to-r from-transparent via-sky-100 to-transparent dark:via-slate-700" />
 
-              <div className="rounded-2xl border border-sky-100 bg-gradient-to-br from-sky-50 via-white to-cyan-50/60 p-4 shadow-[0_18px_50px_rgba(125,211,252,0.14)]">
-                <p className="text-[9px] font-bold tracking-[0.22em] text-sky-600 uppercase">
+              <div className="rounded-2xl border border-sky-100 bg-gradient-to-br from-sky-50 via-white to-cyan-50/60 p-4 shadow-[0_18px_50px_rgba(125,211,252,0.14)] dark:border-slate-800 dark:from-slate-800/60 dark:via-slate-900 dark:to-slate-800/40 dark:shadow-[0_18px_50px_rgba(0,0,0,0.25)]">
+                <p className="text-[9px] font-bold tracking-[0.22em] text-sky-600 uppercase dark:text-sky-400">
                   Handoff
                 </p>
-                <h3 className="mt-1.5 text-[13px] font-bold text-slate-900">
+                <h3 className="mt-1.5 text-[13px] font-bold text-slate-900 dark:text-slate-100">
                   Interview Flow
                 </h3>
                 <ol className="mt-2 space-y-1.5">
@@ -758,21 +780,21 @@ export function HRDashboard({ onInterviewSent }: Props) {
                   ].map((step, i) => (
                     <li
                       key={i}
-                      className="flex items-start gap-2 text-[11px] leading-relaxed text-slate-600"
+                      className="flex items-start gap-2 text-[11px] leading-relaxed text-slate-600 dark:text-slate-400"
                     >
-                      <span className="mt-px flex size-4 shrink-0 items-center justify-center rounded-full bg-sky-100 text-[9px] font-bold text-sky-700">
+                      <span className="mt-px flex size-4 shrink-0 items-center justify-center rounded-full bg-sky-100 text-[9px] font-bold text-sky-700 dark:bg-sky-900/50 dark:text-sky-300">
                         {i + 1}
                       </span>
                       <span>{step}</span>
                     </li>
                   ))}
-                  <li className="flex items-start gap-2 text-[11px] leading-relaxed text-slate-600">
-                    <span className="mt-px flex size-4 shrink-0 items-center justify-center rounded-full bg-sky-100 text-[9px] font-bold text-sky-700">
+                  <li className="flex items-start gap-2 text-[11px] leading-relaxed text-slate-600 dark:text-slate-400">
+                    <span className="mt-px flex size-4 shrink-0 items-center justify-center rounded-full bg-sky-100 text-[9px] font-bold text-sky-700 dark:bg-sky-900/50 dark:text-sky-300">
                       7
                     </span>
                     <span>
                       Or fetch results via{" "}
-                      <code className="rounded bg-slate-100 px-1 py-0.5 font-mono text-[10px] text-slate-700">
+                      <code className="rounded bg-slate-100 px-1 py-0.5 font-mono text-[10px] text-slate-700 dark:bg-slate-800 dark:text-slate-300">
                         GET /api/get-results/{"{id}"}
                       </code>
                     </span>
