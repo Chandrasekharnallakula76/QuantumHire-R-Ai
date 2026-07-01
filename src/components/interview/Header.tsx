@@ -50,15 +50,15 @@ export function Header({
   })
 
   return (
-    <header className="relative z-10 w-full shrink-0 border-b border-slate-200 bg-white shadow-[0_1px_6px_rgba(15,23,42,0.04)]">
+    <header className="relative z-10 w-full shrink-0 border-b border-emerald-100 bg-white shadow-[0_1px_8px_rgba(15,23,42,0.05)]">
       {/* Main Navbar */}
       <div className="flex h-[58px] w-full items-center justify-between px-3 md:px-5">
         {/* Left */}
-        <div className="flex h-10 items-center rounded-xl border border-sky-100 bg-sky-50/70 px-3">
+        <div>
           <img
-            src="/logo-light.png"
+            src="/darkmodeimage-removebg-preview.png"
             alt="CognitiveScreen AI"
-            className="h-7 w-auto object-contain"
+            className="h-10 w-auto object-contain"
           />
         </div>
 
@@ -69,7 +69,7 @@ export function Header({
               Progress Rounds
             </p>
 
-            <span className="absolute top-0 right-0 rounded-full bg-blue-50 px-1.5 py-0.5 text-[8px] font-bold text-blue-600">
+            <span className="absolute top-0 right-0 rounded-full bg-emerald-50 px-1.5 py-0.5 text-[8px] font-bold text-emerald-700">
               {safeCurrentRound}/{safeTotalRounds}
             </span>
           </div>
@@ -77,7 +77,7 @@ export function Header({
           {isSingleRound ? (
             <div className="flex items-center pt-0.5">
               <div className="flex items-center gap-1.5">
-                <div className="flex h-5 w-5 items-center justify-center rounded-full border border-blue-600 bg-white text-[8px] font-semibold text-blue-600 shadow-[0_0_0_2px_rgba(37,99,235,0.12)]">
+                <div className="flex h-5 w-5 items-center justify-center rounded-full border border-emerald-600 bg-white text-[8px] font-semibold text-emerald-700 shadow-[0_0_0_2px_rgba(5,150,105,0.12)]">
                   1
                 </div>
 
@@ -86,14 +86,14 @@ export function Header({
                 </span>
               </div>
 
-              <div className="mx-2 h-[1px] flex-1 bg-blue-100" />
+              <div className="mx-2 h-[1px] flex-1 bg-emerald-100" />
 
               <div className="flex items-center gap-1.5">
                 <span className="text-[8px] font-semibold tracking-[0.14em] text-slate-400 uppercase">
                   Finish
                 </span>
 
-                <div className="flex h-5 w-5 items-center justify-center rounded-full border border-blue-200 bg-white text-[8px] font-semibold text-slate-400">
+                <div className="flex h-5 w-5 items-center justify-center rounded-full border border-emerald-200 bg-white text-[8px] font-semibold text-slate-400">
                   2
                 </div>
               </div>
@@ -108,22 +108,22 @@ export function Header({
                   <div
                     className={`relative z-10 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[8px] font-semibold transition-all ${
                       round.state === "done"
-                        ? "border-blue-600 bg-blue-600 text-white"
+                        ? "border-emerald-600 bg-emerald-600 text-white"
                         : round.state === "active"
-                          ? "border-blue-600 bg-white text-blue-600 shadow-[0_0_0_2px_rgba(37,99,235,0.12)]"
-                          : "border-blue-200 bg-white text-slate-400"
+                          ? "border-emerald-600 bg-white text-emerald-700 shadow-[0_0_0_2px_rgba(5,150,105,0.12)]"
+                          : "border-emerald-200 bg-white text-slate-400"
                     }`}
                   >
                     {round.number}
                   </div>
 
                   {index < rounds.length - 1 && (
-                    <div className="h-[1px] flex-1 bg-blue-100">
+                    <div className="h-[1px] flex-1 bg-emerald-100">
                       <div
                         className={`h-full transition-all ${
                           index < completedRounds
-                            ? "bg-blue-600"
-                            : "bg-blue-100"
+                            ? "bg-emerald-600"
+                            : "bg-emerald-100"
                         }`}
                       />
                     </div>
@@ -172,9 +172,9 @@ export function Header({
             </span>
           </div>
 
-          <div className="hidden h-10 items-center gap-2 rounded-xl border border-sky-100 bg-gradient-to-r from-sky-50 to-white px-3 shadow-sm lg:flex">
-            <div className="flex h-6 w-6 items-center justify-center rounded-md border border-sky-200 bg-sky-100">
-              <span className="text-[10px] font-bold text-sky-700">
+          <div className="hidden h-10 items-center gap-2 rounded-xl border border-emerald-100 bg-gradient-to-r from-emerald-50 to-white px-3 shadow-sm lg:flex">
+            <div className="flex h-6 w-6 items-center justify-center rounded-md border border-emerald-200 bg-emerald-100">
+              <span className="text-[10px] font-bold text-emerald-700">
                 {role?.charAt(0)}
               </span>
             </div>
@@ -184,19 +184,19 @@ export function Header({
                 Position
               </span>
 
-              <span className="max-w-[150px] truncate text-[11px] font-semibold text-slate-700">
+              <span className="max-w-[150px] truncate text-[11px] font-semibold text-slate-900">
                 {role}
               </span>
             </div>
           </div>
 
-          <div className="flex h-9 items-center gap-2 rounded-xl border border-slate-200 bg-white px-2 shadow-sm md:h-10 md:px-3">
-            <div className="flex h-7 w-7 items-center justify-center rounded-full bg-blue-50 text-[11px] font-bold text-blue-600">
+          <div className="flex h-9 items-center gap-2 rounded-xl border border-emerald-100 bg-white px-2 shadow-sm md:h-10 md:px-3">
+            <div className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-50 text-[11px] font-bold text-emerald-700">
               {candidateInitials || <User className="size-4" />}
             </div>
 
             <div className="hidden leading-tight md:block">
-              <p className="max-w-[120px] truncate text-xs font-bold text-slate-700">
+              <p className="max-w-[120px] truncate text-xs font-bold text-slate-900">
                 {candidateName}
               </p>
             </div>
@@ -205,13 +205,13 @@ export function Header({
       </div>
 
       {/* Mobile Rounds */}
-      <div className="border-t border-slate-100 bg-white px-4 pt-2 pb-3 lg:hidden">
+      <div className="border-t border-emerald-100 bg-white px-4 pt-2 pb-3 lg:hidden">
         <div className="mb-2 flex items-center justify-between">
           <p className="text-[8px] font-semibold tracking-[0.2em] text-slate-400 uppercase">
             Progress Rounds
           </p>
 
-          <span className="rounded-full bg-blue-50 px-2 py-0.5 text-[9px] font-bold text-blue-600">
+          <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[9px] font-bold text-emerald-700">
             {safeCurrentRound}/{safeTotalRounds}
           </span>
         </div>
@@ -219,7 +219,7 @@ export function Header({
         {isSingleRound ? (
           <div className="flex items-center">
             <div className="flex items-center gap-1.5">
-              <div className="flex h-6 w-6 items-center justify-center rounded-full border border-blue-600 bg-white text-[9px] font-semibold text-blue-600 shadow-[0_0_0_2px_rgba(37,99,235,0.12)]">
+              <div className="flex h-6 w-6 items-center justify-center rounded-full border border-emerald-600 bg-white text-[9px] font-semibold text-emerald-700 shadow-[0_0_0_2px_rgba(5,150,105,0.12)]">
                 1
               </div>
 
@@ -228,14 +228,14 @@ export function Header({
               </span>
             </div>
 
-            <div className="mx-2 h-[1px] flex-1 bg-blue-100" />
+            <div className="mx-2 h-[1px] flex-1 bg-emerald-100" />
 
             <div className="flex items-center gap-1.5">
               <span className="text-[8px] font-semibold tracking-[0.14em] text-slate-400 uppercase">
                 Finish
               </span>
 
-              <div className="flex h-6 w-6 items-center justify-center rounded-full border border-blue-200 bg-white text-[9px] font-semibold text-slate-400">
+              <div className="flex h-6 w-6 items-center justify-center rounded-full border border-emerald-200 bg-white text-[9px] font-semibold text-slate-400">
                 2
               </div>
             </div>
@@ -250,20 +250,22 @@ export function Header({
                 <div
                   className={`relative z-10 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-[9px] font-semibold transition-all ${
                     round.state === "done"
-                      ? "border-blue-600 bg-blue-600 text-white"
+                      ? "border-emerald-600 bg-emerald-600 text-white"
                       : round.state === "active"
-                        ? "border-blue-600 bg-white text-blue-600 shadow-[0_0_0_2px_rgba(37,99,235,0.12)]"
-                        : "border-blue-200 bg-white text-slate-400"
+                        ? "border-emerald-600 bg-white text-emerald-700 shadow-[0_0_0_2px_rgba(5,150,105,0.12)]"
+                        : "border-emerald-200 bg-white text-slate-400"
                   }`}
                 >
                   {round.number}
                 </div>
 
                 {index < rounds.length - 1 && (
-                  <div className="h-[1px] flex-1 bg-blue-100">
+                  <div className="h-[1px] flex-1 bg-emerald-100">
                     <div
                       className={`h-full transition-all ${
-                        index < completedRounds ? "bg-blue-600" : "bg-blue-100"
+                        index < completedRounds
+                          ? "bg-emerald-600"
+                          : "bg-emerald-100"
                       }`}
                     />
                   </div>
