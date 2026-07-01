@@ -229,7 +229,7 @@ export function HRDashboard({ onInterviewSent }: Props) {
       <div className="flex-1 overflow-y-auto">
         <div className="w-full p-2.5 lg:grid lg:grid-cols-[43%_31%_25%] lg:items-stretch lg:gap-2.5">
           <div className="w-full lg:sticky lg:top-2 lg:h-[calc(100vh-96px)]">
-            <div className="h-full overflow-y-auto rounded-3xl border border-sky-100 bg-white/95 p-4 shadow-[0_24px_80px_rgba(59,130,246,0.12)] sm:p-5 lg:p-6 scrollbar-none">
+            <div className="h-full scrollbar-none overflow-y-auto rounded-3xl border border-sky-100 bg-white/95 p-4 shadow-[0_24px_80px_rgba(59,130,246,0.12)] sm:p-5 lg:p-6">
               <div className="mb-6 flex items-start gap-3 sm:items-center">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-sky-200 bg-sky-100">
                   <Send className="size-5 text-sky-600" />
@@ -431,7 +431,6 @@ export function HRDashboard({ onInterviewSent }: Props) {
                     </>
                   )}
                 </button>
-
               </div>
             </div>
           </div>
@@ -654,8 +653,8 @@ export function HRDashboard({ onInterviewSent }: Props) {
             </div>
           </div>
 
-          <div className="mt-6 h-full w-full lg:mt-0">
-            <div className="h-full rounded-2xl border border-sky-100 bg-white/95 p-4 shadow-[0_24px_60px_rgba(148,163,184,0.12)]">
+          <div className="mt-6 w-full lg:sticky lg:top-2 lg:mt-0 lg:h-[calc(100vh-96px)]">
+            <div className="h-full scrollbar-none overflow-y-auto rounded-2xl border border-sky-100 bg-white/95 p-4 shadow-[0_24px_60px_rgba(148,163,184,0.12)]">
               <h3 className="mb-3 flex items-center gap-1.5 text-[13px] font-bold text-slate-800">
                 <Mail className="size-3.5 text-sky-600" />
                 Created Interviews
@@ -670,7 +669,7 @@ export function HRDashboard({ onInterviewSent }: Props) {
                   </p>
                 </div>
               ) : (
-                <div className="flex max-h-[420px] flex-col gap-2 overflow-y-auto pr-1">
+                <div className="flex h-62 scrollbar-none flex-col gap-2 overflow-y-auto pr-1">
                   {sentList.map((s, i) => (
                     <div
                       key={i}
