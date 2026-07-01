@@ -186,22 +186,22 @@ export function HRDashboard({ onInterviewSent }: Props) {
       key: "softskills",
       label: "Soft Skills",
       desc: "Scenario-based MCQs",
-      activeClass: "bg-blue-50 border-blue-200",
-      iconClass: "border-blue-500 bg-blue-500",
+      activeClass: "bg-sky-50 border-sky-200",
+      iconClass: "border-sky-500 bg-sky-500",
     },
     {
       key: "resume",
       label: "Resume Review",
       desc: "AI-generated from resume",
-      activeClass: "bg-cyan-50 border-cyan-200",
-      iconClass: "border-cyan-500 bg-cyan-500",
+      activeClass: "bg-sky-50 border-sky-200",
+      iconClass: "border-sky-500 bg-sky-500",
     },
     {
       key: "jd",
       label: "Technical / JD",
       desc: "AI-generated from job description",
-      activeClass: "bg-indigo-50 border-indigo-200",
-      iconClass: "border-indigo-500 bg-indigo-500",
+      activeClass: "bg-sky-50 border-sky-200",
+      iconClass: "border-sky-500 bg-sky-500",
     },
   ]
 
@@ -220,7 +220,10 @@ export function HRDashboard({ onInterviewSent }: Props) {
           </div>
         </div>
 
-        <div className="hidden items-center gap-2 rounded-full border border-sky-100 bg-sky-50 px-4 py-1.5 text-xs text-slate-600 sm:flex">
+        <div
+          className="hidden items-center gap-2 border border-sky-100 bg-sky-50 px-4 py-1.5 text-xs text-slate-600 sm:flex"
+          style={{ borderRadius: "9px" }}
+        >
           <span className="size-2 animate-pulse rounded-full bg-emerald-500" />
           System Online
         </div>
@@ -326,33 +329,35 @@ export function HRDashboard({ onInterviewSent }: Props) {
                   <label className="mb-2 block text-[10px] font-bold tracking-widest text-slate-500 uppercase">
                     Interview Rounds
                   </label>
-                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  <div className="grid grid-cols-2 gap-1.5">
                     {ROUNDS.map((r) => (
                       <button
                         key={r.key}
                         onClick={() => toggleRound(r.key)}
-                        className={`flex items-start gap-3 rounded-xl border p-3 text-left transition-all ${
+                        className={`flex items-center gap-2 rounded-lg border p-1.5 text-left transition-all ${
                           selectedRounds.includes(r.key)
                             ? `${r.activeClass} shadow-sm`
                             : "border-slate-200 bg-slate-50"
                         }`}
                       >
                         <div
-                          className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded border ${
+                          className={`flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded border ${
                             selectedRounds.includes(r.key)
                               ? r.iconClass
                               : "border-slate-300 bg-white"
                           }`}
                         >
                           {selectedRounds.includes(r.key) && (
-                            <CheckCircle className="size-3 text-white" />
+                            <CheckCircle className="size-2.5 text-white" />
                           )}
                         </div>
-                        <div>
-                          <p className="text-xs font-semibold text-slate-800">
+                        <div className="min-w-0">
+                          <p className="truncate text-[11px] font-semibold text-slate-800">
                             {r.label}
                           </p>
-                          <p className="text-[10px] text-slate-500">{r.desc}</p>
+                          <p className="truncate text-[9px] text-slate-500">
+                            {r.desc}
+                          </p>
                         </div>
                       </button>
                     ))}
