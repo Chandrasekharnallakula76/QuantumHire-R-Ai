@@ -216,11 +216,11 @@ export function HRDashboard({ onInterviewSent }: Props) {
     <div className="flex min-h-screen flex-col bg-[radial-gradient(circle_at_top,_#eff6ff_0%,_#f8fbff_42%,_#ffffff_100%)] text-slate-900 dark:bg-[radial-gradient(circle_at_top,_#0b1220_0%,_#0a0f1a_42%,_#05070d_100%)] dark:text-slate-100">
       <header className="sticky top-0 z-20 flex items-center justify-between border-b border-sky-100 bg-white/92 px-3 py-3 shadow-[0_1px_8px_rgba(15,23,42,0.04)] backdrop-blur-md sm:px-6 lg:px-8 dark:border-slate-800 dark:bg-slate-900/92">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 items-center rounded-xl border border-sky-100 bg-white px-3 dark:border-slate-700">
+          <div>
             <img
               src="/logo-light.png"
               alt="CognitiveScreen AI"
-              className="h-7 w-auto object-contain"
+              className="h-10 w-auto object-contain"
             />
           </div>
         </div>

@@ -183,6 +183,7 @@ function VideoStreams({
     null
   )
   const [hasCameraError, setHasCameraError] = useState<boolean>(false)
+  const [isFrameBlank, setIsFrameBlank] = useState<boolean>(false)
   const [freeText, setFreeText] = useState("")
   const [isRecordingFreeText, setIsRecordingFreeText] = useState(false)
   const [freeTextVoiceError, setFreeTextVoiceError] = useState("")
@@ -269,6 +270,7 @@ function VideoStreams({
       setHasCameraError(false)
       setFaceBox(null)
       setLocalVitals(null)
+      setIsFrameBlank(false)
       return
     }
 
@@ -684,6 +686,7 @@ function VideoStreams({
     if (isCamOff || !webcamStream || !onVitalsCalculated) {
       setFaceBox(null)
       setLocalVitals(null)
+      setIsFrameBlank(false)
       return
     }
 
@@ -717,6 +720,31 @@ function VideoStreams({
           return
         }
         ctx.drawImage(video, 0, 0, backendCanvas.width, backendCanvas.height)
+
+        // Skip sending near-black/blank frames (camera reports "on" but is
+        // covered, disabled by hardware policy, or not actually streaming).
+        const { data: pixels } = ctx.getImageData(
+          0,
+          0,
+          backendCanvas.width,
+          backendCanvas.height
+        )
+        let brightnessSum = 0
+        let sampleCount = 0
+        for (let i = 0; i < pixels.length; i += 40) {
+          brightnessSum += (pixels[i] + pixels[i + 1] + pixels[i + 2]) / 3
+          sampleCount++
+        }
+        const avgBrightness = sampleCount > 0 ? brightnessSum / sampleCount : 0
+        const isBlankFrame = avgBrightness < 10
+
+        if (isSubscribed) setIsFrameBlank(isBlankFrame)
+
+        if (isBlankFrame) {
+          pendingBackendCall = false
+          return
+        }
+
         const frameBase64 = backendCanvas.toDataURL("image/jpeg", 0.3)
 
         const timeoutMs = callCount <= 2 ? 15000 : 8000
@@ -899,6 +927,21 @@ function VideoStreams({
               ) : (
                 <div className="absolute inset-0 flex items-center justify-center bg-slate-100 text-xs font-medium text-slate-500">
                   Starting camera...
+                </div>
+              )}
+
+              {webcamStream && isFrameBlank && (
+                <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-black/75 px-6 text-center text-white select-none">
+                  <div className="relative mb-3 flex size-16 items-center justify-center rounded-full border border-white/30 bg-white/10 shadow-md">
+                    <VideoOff className="size-8 text-white" />
+                  </div>
+                  <span className="text-xs font-semibold tracking-wider uppercase">
+                    No Camera Signal
+                  </span>
+                  <p className="mt-2 max-w-xs text-xs leading-relaxed text-white/80">
+                    Please turn on your camera. If it's already on, check that
+                    the lens isn't covered or disabled by your system.
+                  </p>
                 </div>
               )}
 
