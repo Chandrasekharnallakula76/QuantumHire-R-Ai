@@ -985,14 +985,14 @@ function VideoStreams({
           <div className="scanning-grid absolute inset-0 opacity-30" />
 
           <div className="absolute top-4 left-4 z-20 flex items-center gap-2 rounded-lg bg-slate-700 px-3 py-1.5 text-[11px] font-semibold text-white shadow-md">
-            <span className="h-2 w-2 rounded-full bg-indigo-400" />
+            <span className="h-2 w-2 rounded-full bg-emerald-400" />
             Elena (AI Recruiter Host)
           </div>
 
           <div className="relative h-28 w-28 rounded-full bg-white p-1 shadow-[0_0_0_6px_rgba(226,232,240,0.9)]">
             <div className="h-full w-full overflow-hidden rounded-full bg-slate-200">
               <Orb
-                colors={["#3B82F6", "#798dff"]}
+                colors={["#059669", "#6ee7b7"]}
                 seed={1000}
                 agentState={isAiSpeaking ? "talking" : null}
               />
@@ -1001,16 +1001,16 @@ function VideoStreams({
         </div>
 
         {/* Bottom Half - Question */}
-        <div className="flex flex-1 flex-col justify-start bg-blue-50 px-4 py-5">
+        <div className="flex flex-1 flex-col justify-start bg-emerald-50/50 px-4 py-5">
           <div className="mb-4">
             <div className="flex items-center justify-between gap-3">
-              <span className="text-[10px] font-semibold tracking-wider text-blue-400 uppercase">
+              <span className="text-[10px] font-semibold tracking-wider text-emerald-500 uppercase">
                 Current Question
               </span>
 
               {currentQuestion && totalQuestions > 0 && (
-                <div className="inline-flex items-center rounded-full border border-blue-100 bg-white px-2.5 py-0.5 shadow-sm">
-                  <span className="text-[11px] font-bold text-blue-600">
+                <div className="inline-flex items-center rounded-full border border-emerald-100 bg-white px-2.5 py-0.5 shadow-sm">
+                  <span className="text-[11px] font-bold text-emerald-600">
                     {currentQuestionIndex + 1}
                   </span>
 
@@ -1050,7 +1050,7 @@ function VideoStreams({
                 ? isMuted
                   ? "Click an option to answer. Turn on the microphone if you want to answer by voice."
                   : "Click an option or speak: option A, option B, option C, or first option."
-                : "Type your answer in the blue response box below."}
+                : "Type your answer in the response box below."}
             </p>
           </div>
 
@@ -1070,15 +1070,15 @@ function VideoStreams({
                     aria-pressed={isSelected}
                     className={`group/option relative flex min-h-[58px] items-center gap-3 rounded-xl border px-4 py-3 text-left shadow-sm transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60 ${
                       isSelected
-                        ? "border-blue-500 bg-blue-100 ring-2 ring-blue-200"
-                        : "border-blue-100 bg-white hover:border-blue-300 hover:bg-blue-100"
+                        ? "border-emerald-500 bg-emerald-100 ring-2 ring-emerald-200"
+                        : "border-emerald-100 bg-white hover:border-emerald-300 hover:bg-emerald-50"
                     }`}
                   >
                     <span
                       className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-xs font-bold ${
                         isSelected
-                          ? "bg-blue-600 text-white"
-                          : "bg-blue-50 text-blue-700"
+                          ? "bg-emerald-600 text-white"
+                          : "bg-emerald-50 text-emerald-700"
                       }`}
                     >
                       {String.fromCharCode(65 + index)}
@@ -1086,14 +1086,14 @@ function VideoStreams({
 
                     <span
                       className={`min-w-0 flex-1 truncate text-xs font-semibold ${
-                        isSelected ? "text-blue-900" : "text-slate-800"
+                        isSelected ? "text-emerald-900" : "text-slate-800"
                       }`}
                     >
                       {option}
                     </span>
 
                     {isSelected && (
-                      <CheckCircle className="size-4 shrink-0 text-blue-600" />
+                      <CheckCircle className="size-4 shrink-0 text-emerald-600" />
                     )}
 
                     <div className="pointer-events-none absolute -top-2 left-1/2 z-20 hidden w-[min(280px,calc(100%-1rem))] -translate-x-1/2 -translate-y-full rounded-lg bg-slate-900 px-3 py-2 text-[11px] leading-relaxed font-medium text-white shadow-lg group-hover/option:block">
@@ -1112,13 +1112,13 @@ function VideoStreams({
                 {isPersonalityCard && <span>Self Rating</span>}
               </div>
 
-              <div className="rounded-xl border border-blue-200 bg-white px-4 py-4 shadow-sm">
+              <div className="rounded-xl border border-emerald-200 bg-white px-4 py-4 shadow-sm">
                 <textarea
                   value={freeText}
                   onChange={(event) => setFreeText(event.target.value)}
                   placeholder="Type your answer here..."
                   disabled={isSubmittingAnswer || isCurrentAnswered}
-                  className="min-h-[112px] w-full resize-none rounded-xl border border-blue-300 bg-blue-50/40 px-3 py-2.5 text-[13px] leading-5 text-slate-800 transition-colors outline-none placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 disabled:cursor-not-allowed disabled:border-blue-100 disabled:bg-slate-100 disabled:text-slate-400"
+                  className="min-h-[112px] w-full resize-none rounded-xl border border-emerald-300 bg-emerald-50/40 px-3 py-2.5 text-[13px] leading-5 text-slate-800 transition-colors outline-none placeholder:text-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 disabled:cursor-not-allowed disabled:border-emerald-100 disabled:bg-slate-100 disabled:text-slate-400"
                 />
 
                 <div className="mt-3 flex items-center justify-between gap-3">
@@ -1163,7 +1163,7 @@ function VideoStreams({
                         isSubmittingAnswer ||
                         isCurrentAnswered
                       }
-                      className="rounded-lg bg-blue-600 px-3.5 py-2 text-[11px] font-semibold text-white shadow-sm transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-blue-300"
+                      className="rounded-lg bg-emerald-600 px-3.5 py-2 text-[11px] font-semibold text-white shadow-sm transition-colors hover:bg-emerald-700 disabled:cursor-not-allowed disabled:bg-emerald-300"
                     >
                       {isSubmittingAnswer ? "Submitting..." : "Send Answer"}
                     </button>
@@ -1183,7 +1183,7 @@ function VideoStreams({
               </p>
             </div>
           ) : (
-            <div className="rounded-xl border border-blue-100 bg-white/70 px-4 py-3 text-xs text-slate-500">
+            <div className="rounded-xl border border-emerald-100 bg-white/70 px-4 py-3 text-xs text-slate-500">
               {currentQuestion
                 ? "This question expects a written response, so the answer input stays in the chat area."
                 : "The interview host will show the next prompt here once the session begins."}
