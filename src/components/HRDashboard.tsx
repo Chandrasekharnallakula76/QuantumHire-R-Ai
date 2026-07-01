@@ -214,11 +214,11 @@ export function HRDashboard({ onInterviewSent }: Props) {
 
   return (
     <div className="flex min-h-screen flex-col bg-[radial-gradient(circle_at_top,_#eff6ff_0%,_#f8fbff_42%,_#ffffff_100%)] text-slate-900 dark:bg-[radial-gradient(circle_at_top,_#0b1220_0%,_#0a0f1a_42%,_#05070d_100%)] dark:text-slate-100">
-      <header className="sticky top-0 z-20 flex items-center justify-between border-b border-sky-100 bg-white/92 px-3 py-3 shadow-[0_1px_8px_rgba(15,23,42,0.04)] backdrop-blur-md sm:px-6 lg:px-8 dark:border-slate-800 dark:bg-slate-900/92">
+      <header className="sticky top-0 z-20 flex items-center justify-between border-b border-black bg-black px-3 py-2 shadow-[0_1px_8px_rgba(15,23,42,0.04)] backdrop-blur-md sm:px-6 lg:px-8">
         <div className="flex items-center gap-3">
           <div>
             <img
-              src="/logo-light.png"
+              src="/darkmodeimage-removebg-preview.png"
               alt="CognitiveScreen AI"
               className="h-10 w-auto object-contain"
             />
@@ -227,8 +227,8 @@ export function HRDashboard({ onInterviewSent }: Props) {
 
         <div className="flex items-center gap-2">
           <div
-            className="hidden items-center gap-2 border border-sky-100 bg-sky-50 px-4 py-1.5 text-xs text-slate-600 sm:flex dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
-            style={{ borderRadius: "12px" }}
+            className="hidden h-8 items-center gap-2 border border-slate-700 bg-slate-800 px-4 text-xs text-slate-300 sm:flex"
+            style={{ borderRadius: "9px" }}
           >
             <span className="size-2 animate-pulse rounded-full bg-emerald-500" />
             System Online
@@ -239,8 +239,8 @@ export function HRDashboard({ onInterviewSent }: Props) {
             aria-label={
               isDark ? "Switch to light theme" : "Switch to dark theme"
             }
-            className="flex h-8 w-8 items-center justify-center border border-sky-100 bg-sky-50 text-slate-600 transition-colors hover:bg-sky-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
-            style={{ borderRadius: "12px" }}
+            className="flex h-8 w-8 items-center justify-center border border-slate-700 bg-slate-800 text-slate-300 transition-colors hover:bg-slate-700"
+            style={{ borderRadius: "9px" }}
           >
             {isDark ? <Sun className="size-4" /> : <Moon className="size-4" />}
           </button>
