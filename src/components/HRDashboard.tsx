@@ -713,13 +713,13 @@ export function HRDashboard({ onInterviewSent }: Props) {
                   </p>
                 </div>
               ) : (
-                <div className="flex h-53 scrollbar-none flex-col gap-2 overflow-y-auto pr-1">
+                <div className="flex h-55 scrollbar-none flex-col gap-2 overflow-y-auto pr-1">
                   {sentList.map((s, i) => (
                     <div
                       key={i}
-                      className="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-800/60"
+                      className="rounded-xl border border-slate-200 bg-slate-50 p-2.5 dark:border-slate-700 dark:bg-slate-800/60"
                     >
-                      <div className="mb-1 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+                      <div className="mb-0.5 flex flex-col gap-0.5 sm:flex-row sm:items-center sm:justify-between">
                         <p className="text-xs font-semibold text-slate-800 dark:text-slate-200">
                           {s.name}
                         </p>
@@ -727,10 +727,10 @@ export function HRDashboard({ onInterviewSent }: Props) {
                           {s.time}
                         </span>
                       </div>
-                      <p className="mb-2 text-[10px] break-all text-slate-500 dark:text-slate-400">
+                      <p className="mb-1 text-[10px] break-all text-slate-500 dark:text-slate-400">
                         {s.email}
                       </p>
-                      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                      <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                         <span className="font-mono text-[9px] break-all text-sky-700 dark:text-sky-400">
                           ID: {s.id}
                         </span>
