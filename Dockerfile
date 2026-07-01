@@ -19,9 +19,14 @@ COPY . .
 # Copy face-api model weights from npm package into public/models for browser loading
 RUN mkdir -p public/models && cp node_modules/@vladmandic/face-api/model/* public/models/
 
-# Pass the backend URL at build time (override with --build-arg)
+# Pass env variables at build time (override with --build-arg)
 ARG VITE_API_URL=https://cognitivescreen-backend-610993990979.us-east4.run.app
+ARG VITE_API_KEY
+ARG VITE_SPEECH_TO_TEXT_LANGUAGE=en-IN
+
 ENV VITE_API_URL=$VITE_API_URL
+ENV VITE_API_KEY=$VITE_API_KEY
+ENV VITE_SPEECH_TO_TEXT_LANGUAGE=$VITE_SPEECH_TO_TEXT_LANGUAGE
 
 RUN npm run build
 

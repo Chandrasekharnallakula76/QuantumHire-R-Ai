@@ -10,7 +10,6 @@ import type {
   SessionData,
   FinalResult,
 } from "./types"
-import { generateReportPDF } from "./pdfReport"
 import { getApiHeaders, getApiUrl } from "@/lib/api"
 
 // ============================================================================
@@ -419,33 +418,6 @@ export function InterviewScreen({
       const data = await res.json()
       setFinalResult(data)
 
-      // Compute average vitals
-      const hist = vitalsHistory.current
-      let avgHR = heartRate,
-        avgStress = stressLevel,
-        avgAttention = attentionScore
-      if (hist.length > 0) {
-        avgHR = Math.round(hist.reduce((s, v) => s + v.hr, 0) / hist.length)
-        avgStress = Math.round(
-          hist.reduce((s, v) => s + v.stress, 0) / hist.length
-        )
-        avgAttention = Math.round(
-          hist.reduce((s, v) => s + v.attention, 0) / hist.length
-        )
-      }
-
-      generateReportPDF({
-        candidateName,
-        role,
-        finalResult: data,
-        avgHeartRate: avgHR,
-        avgStress,
-        avgAttention,
-        notesText,
-        questions,
-        answeredQuestions,
-      })
-
       // Emit results to parent window (embed mode)
       if (isEmbedded || window.self !== window.top) {
         window.parent.postMessage(
@@ -490,6 +462,42 @@ export function InterviewScreen({
     const iv = setInterval(() => setTimeRemaining((prev) => prev - 1), 1000)
     return () => clearInterval(iv)
   }, [isPaused, isEnded, timeRemaining])
+
+  // ── auto-finish when timer reaches 0 ──────────────────────────────────
+  useEffect(() => {
+    if (timeRemaining <= 0 && !isEnded && !isFinishing) {
+      stopAllAudio()
+      recruiterSay("Time is up. The interview is now complete.")
+      setTimeout(() => finishInterview(), 2000)
+    }
+  }, [timeRemaining, isEnded, isFinishing])
+
+  // ── auto-close/exit page when interview ends ──────────────────────────
+  useEffect(() => {
+    if (!isEnded) return
+    // Stop all media streams
+    stopAllAudio()
+
+    const closeTimer = setTimeout(() => {
+      // Try to close the window/tab (works if opened by script)
+      try {
+        window.close()
+      } catch {
+        // If window.close() doesn't work (not opened by script),
+        // navigate to a blank page
+      }
+      // Fallback: navigate to about:blank after a short delay
+      setTimeout(() => {
+        try {
+          window.location.href = "about:blank"
+        } catch {
+          // ignore
+        }
+      }, 500)
+    }, 5000) // Give 5 seconds to read the "Interview is Completed" message
+
+    return () => clearTimeout(closeTimer)
+  }, [isEnded])
 
   // ── vitals simulation ───────────────────────────────────────────────────
   useEffect(() => {
@@ -591,6 +599,8 @@ export function InterviewScreen({
     setRespirationRate,
     setSpo2,
     setBlinkCount,
+    attentionScore,
+    finalResult,
   }
   console.debug("Vitals data tracked in background:", _vitalsData)
 
@@ -748,106 +758,11 @@ export function InterviewScreen({
               </svg>
             </div>
             <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">
-              Interview Complete
+              Interview is Completed
             </h2>
             <p className="text-sm text-slate-500">
-              Your assessment report PDF has been downloaded automatically.
+              Thank you for your participation. You may now close this window.
             </p>
-
-            {finalResult && (
-              <>
-                <div
-                  className={`flex items-center gap-2 rounded-full border px-4 py-1.5 text-sm font-bold ${
-                    finalResult.result === "SELECTED"
-                      ? "border-emerald-500/20 bg-emerald-500/10 text-emerald-500"
-                      : "border-red-500/20 bg-red-500/10 text-red-500"
-                  }`}
-                >
-                  {finalResult.result === "SELECTED"
-                    ? "🎉 SELECTED"
-                    : "NOT SELECTED"}
-                  <span className="ml-1 text-xs font-normal">
-                    ({finalResult.overall_score_pct}%)
-                  </span>
-                </div>
-
-                {/* Round breakdown */}
-                {finalResult.round_breakdown && (
-                  <div className="mt-2 w-full">
-                    <p className="mb-2 text-[10px] font-bold tracking-wider text-slate-500 uppercase">
-                      Round Breakdown
-                    </p>
-                    <div className="flex flex-col gap-1.5">
-                      {Object.entries(finalResult.round_breakdown).map(
-                        ([roundName, data]) => (
-                          <div
-                            key={roundName}
-                            className="flex items-center justify-between rounded-lg border border-slate-200/60 bg-slate-50 p-2.5 dark:border-slate-700/40 dark:bg-slate-800/40"
-                          >
-                            <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
-                              {roundName}
-                            </span>
-                            <div className="flex items-center gap-2">
-                              <div className="h-1.5 w-24 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700">
-                                <div
-                                  className="h-full rounded-full bg-emerald-500 transition-all"
-                                  style={{ width: `${data.percentage}%` }}
-                                />
-                              </div>
-                              <span className="w-10 text-right font-mono text-xs font-bold text-slate-500 dark:text-slate-400">
-                                {data.percentage}%
-                              </span>
-                            </div>
-                          </div>
-                        )
-                      )}
-                    </div>
-                  </div>
-                )}
-              </>
-            )}
-
-            <div className="mt-2 flex items-center gap-3">
-              <button
-                onClick={() => {
-                  const hist = vitalsHistory.current
-                  let avgHR = heartRate,
-                    avgStress = stressLevel,
-                    avgAttention = attentionScore
-                  if (hist.length > 0) {
-                    avgHR = Math.round(
-                      hist.reduce((s, v) => s + v.hr, 0) / hist.length
-                    )
-                    avgStress = Math.round(
-                      hist.reduce((s, v) => s + v.stress, 0) / hist.length
-                    )
-                    avgAttention = Math.round(
-                      hist.reduce((s, v) => s + v.attention, 0) / hist.length
-                    )
-                  }
-                  generateReportPDF({
-                    candidateName,
-                    role,
-                    finalResult,
-                    avgHeartRate: avgHR,
-                    avgStress,
-                    avgAttention,
-                    notesText,
-                    questions,
-                    answeredQuestions,
-                  })
-                }}
-                className="h-10 rounded-xl border border-slate-200 px-5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
-              >
-                Download PDF Again
-              </button>
-              <button
-                onClick={() => (window.location.hash = "hr")}
-                className="h-10 rounded-xl bg-emerald-500 px-5 text-sm font-semibold text-white shadow transition-colors hover:bg-emerald-600"
-              >
-                Back to Dashboard
-              </button>
-            </div>
           </div>
         </div>
       )}

@@ -28,6 +28,7 @@ export function ConsentScreen({
   const [agreed, setAgreed] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState("")
+  const [permissionStatus, setPermissionStatus] = useState<"idle" | "checking" | "granted" | "denied">("idle")
 
   const consentIntro = `I, ${candidateName}, consent to participate in this AI-powered interview for the ${role} role. I understand and agree that:`
   const consentPoints = [
@@ -43,6 +44,53 @@ export function ConsentScreen({
 
     setSubmitting(true)
     setError("")
+    setPermissionStatus("checking")
+
+    // Check camera and microphone permissions separately
+    let cameraGranted = false
+    let micGranted = false
+    const blocked: string[] = []
+
+    // Check camera
+    try {
+      const camStream = await navigator.mediaDevices.getUserMedia({ video: true })
+      camStream.getTracks().forEach((track) => track.stop())
+      cameraGranted = true
+    } catch (err: any) {
+      if (err?.name === "NotAllowedError" || err?.name === "PermissionDeniedError") {
+        blocked.push("Camera permission was denied")
+      } else if (err?.name === "NotFoundError") {
+        blocked.push("No camera device found")
+      } else {
+        blocked.push("Camera is unavailable")
+      }
+    }
+
+    // Check microphone
+    try {
+      const micStream = await navigator.mediaDevices.getUserMedia({ audio: true })
+      micStream.getTracks().forEach((track) => track.stop())
+      micGranted = true
+    } catch (err: any) {
+      if (err?.name === "NotAllowedError" || err?.name === "PermissionDeniedError") {
+        blocked.push("Microphone permission was denied")
+      } else if (err?.name === "NotFoundError") {
+        blocked.push("No microphone device found")
+      } else {
+        blocked.push("Microphone is unavailable")
+      }
+    }
+
+    if (!cameraGranted || !micGranted) {
+      setPermissionStatus("denied")
+      setSubmitting(false)
+      setError(
+        `${blocked.join(". ")}. Both camera and microphone access are required to proceed with the interview. Please allow permissions in your browser settings and try again.`
+      )
+      return
+    }
+
+    setPermissionStatus("granted")
 
     try {
       const res = await fetch(getApiUrl("/api/consent"), {
@@ -165,7 +213,7 @@ export function ConsentScreen({
             {submitting ? (
               <>
                 <Loader2 className="size-4 animate-spin" />
-                Recording Consent...
+                {permissionStatus === "checking" ? "Checking Permissions..." : "Recording Consent..."}
               </>
             ) : (
               <>
@@ -176,9 +224,20 @@ export function ConsentScreen({
           </button>
 
           {error && (
-            <div className="mt-3 flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-xs font-medium text-red-600">
-              <AlertCircle className="size-4 shrink-0" />
-              {error}
+            <div className={`mt-3 flex items-start gap-2 rounded-xl border p-3 text-xs font-medium ${
+              permissionStatus === "denied"
+                ? "border-red-300 bg-red-50 text-red-700"
+                : "border-red-200 bg-red-50 text-red-600"
+            }`}>
+              <AlertCircle className="mt-0.5 size-4 shrink-0" />
+              <div>
+                <p>{error}</p>
+                {permissionStatus === "denied" && (
+                  <p className="mt-1.5 text-[10px] font-normal text-red-500">
+                    Tip: Click the camera/lock icon in your browser's address bar to update permissions, then try again.
+                  </p>
+                )}
+              </div>
             </div>
           )}
         </div>
