@@ -992,7 +992,7 @@ function VideoStreams({
           <div className="relative h-28 w-28 rounded-full bg-white p-1 shadow-[0_0_0_6px_rgba(226,232,240,0.9)]">
             <div className="h-full w-full overflow-hidden rounded-full bg-slate-200">
               <Orb
-                colors={["#2cbe38", "#5bfb7b"]}
+                colors={["#166534", "#bbf7d0"]}
                 seed={1000}
                 agentState={isAiSpeaking ? "talking" : null}
               />
@@ -1345,18 +1345,18 @@ function NotesPanel({
     <div className="flex min-h-[96px] flex-col gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-xs">
       <div className="flex items-center justify-between border-slate-200 pb-2">
         <div className="flex items-center gap-1.5">
-          <FileText className="size-3.5 text-blue-600" />
+          <FileText className="size-3.5 text-emerald-600" />
           <h3 className="text-xs font-semibold text-black">Interview Notes</h3>
         </div>
 
         <div className="flex items-center gap-1.5">
           {savingNotes ? (
             <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-400 opacity-75"></span>
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-blue-600"></span>
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-600"></span>
             </span>
           ) : (
-            <CheckCircle className="size-3 text-blue-600" />
+            <CheckCircle className="size-3 text-emerald-600" />
           )}
           <span className="text-[9px] font-medium text-black">
             {notesSaveStatus}
@@ -1365,7 +1365,7 @@ function NotesPanel({
       </div>
 
       <textarea
-        className="h-20 w-full resize-none rounded-xl border border-blue-100 bg-blue-50/30 px-3 py-2 text-[11px] leading-5 text-black transition-colors outline-none placeholder:text-[11px] placeholder:text-black/50 focus:border-blue-500 focus:ring-1 focus:ring-blue-500/20"
+        className="h-20 w-full resize-none rounded-xl border border-emerald-100 bg-emerald-50/30 px-3 py-2 text-[11px] leading-5 text-black transition-colors outline-none placeholder:text-[11px] placeholder:text-black/50 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/20"
         placeholder="Add your Notes here... (These notes are kept secure and compiled by cognitive systems post-evaluation)"
         value={notesText}
         onChange={onChange}
@@ -1374,7 +1374,7 @@ function NotesPanel({
       <div className="mt-0.5 flex items-center justify-between text-[9px] tracking-[0.08em] text-black uppercase">
         <span>Notes Autosave: Enabled</span>
         <span className="flex items-center gap-1 text-[9px] tracking-normal text-black normal-case">
-          <AlertCircle className="size-2.5 text-blue-600" />
+          <AlertCircle className="size-2.5 text-emerald-600" />
           Data synced to local session storage
         </span>
       </div>

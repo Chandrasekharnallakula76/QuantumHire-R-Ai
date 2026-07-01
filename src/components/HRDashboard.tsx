@@ -227,7 +227,7 @@ export function HRDashboard({ onInterviewSent }: Props) {
 
         <div className="flex items-center gap-2">
           <div
-            className="hidden h-8 items-center gap-2 border border-slate-700 bg-slate-800 px-4 text-xs text-slate-300 sm:flex"
+            className="hidden h-8 items-center gap-2 bg-slate-800 px-4 text-xs text-slate-300 shadow-[0_8px_18px_rgba(15,23,42,0.22)] sm:flex"
             style={{ borderRadius: "9px" }}
           >
             <span className="size-2 animate-pulse rounded-full bg-emerald-500" />
@@ -239,7 +239,7 @@ export function HRDashboard({ onInterviewSent }: Props) {
             aria-label={
               isDark ? "Switch to light theme" : "Switch to dark theme"
             }
-            className="flex h-8 w-8 items-center justify-center border border-slate-700 bg-slate-800 text-slate-300 transition-colors hover:bg-slate-700"
+            className="flex h-8 w-8 items-center justify-center bg-slate-800 text-slate-300 shadow-[0_8px_18px_rgba(15,23,42,0.22)] transition-colors hover:bg-slate-700"
             style={{ borderRadius: "9px" }}
           >
             {isDark ? <Sun className="size-4" /> : <Moon className="size-4" />}
