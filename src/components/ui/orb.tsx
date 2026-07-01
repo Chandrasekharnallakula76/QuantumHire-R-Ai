@@ -491,10 +491,11 @@ void main() {
     color.rgb = 1.0 - (1.0 - color.rgb) * (1.0 - ringColor * totalRingAlpha);
 
     // Define colours to ramp against greyscale (could increase the amount of colours in the ramp)
-    vec3 color1 = vec3(0.0, 0.0, 0.0); // Black
-    vec3 color2 = uColor1; // Darker Color
-    vec3 color3 = uColor2; // Lighter Color
-    vec3 color4 = vec3(1.0, 1.0, 1.0); // White
+  // White + Green Shades
+vec3 color1 = vec3(1.0, 1.0, 1.0);          // White
+vec3 color2 = vec3(0.85, 1.0, 0.88);        // Light Green
+vec3 color3 = vec3(0.45, 0.95, 0.55);       // Medium Green
+vec3 color4 = vec3(0.15, 0.75, 0.25);       // Dark Green
 
     // Convert grayscale color to the color ramp
     float luminance = mix(color.r, 1.0 - color.r, uInverted);

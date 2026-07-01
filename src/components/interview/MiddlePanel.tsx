@@ -992,7 +992,7 @@ function VideoStreams({
           <div className="relative h-28 w-28 rounded-full bg-white p-1 shadow-[0_0_0_6px_rgba(226,232,240,0.9)]">
             <div className="h-full w-full overflow-hidden rounded-full bg-slate-200">
               <Orb
-                colors={["#059669", "#6ee7b7"]}
+                colors={["#2cbe38", "#5bfb7b"]}
                 seed={1000}
                 agentState={isAiSpeaking ? "talking" : null}
               />
@@ -1026,14 +1026,16 @@ function VideoStreams({
             <div className="group/question relative mt-1">
               {questionDisplay.scenario && (
                 <p className="mb-2 line-clamp-3 text-[11px] leading-5 text-slate-600 lg:line-clamp-4">
-                  <span className="font-semibold text-slate-700">Scenario: </span>
+                  <span className="font-semibold text-slate-700">
+                    Scenario:{" "}
+                  </span>
                   {questionDisplay.scenario}
                 </p>
               )}
 
               <h3
                 title={questionDisplay.fullText}
-                className="text-[12px] leading-5 font-semibold text-slate-900 line-clamp-2"
+                className="line-clamp-2 text-[12px] leading-5 font-semibold text-slate-900"
               >
                 {questionDisplay.prompt}
               </h3>
