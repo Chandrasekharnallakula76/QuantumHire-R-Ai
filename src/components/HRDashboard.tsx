@@ -388,118 +388,149 @@ export function HRDashboard({ onInterviewSent }: Props) {
                   )}
                 </button>
 
-                {result && (
-                  <div
-                    className={`flex flex-col gap-3 rounded-xl border p-4 text-xs ${
-                      result.ok
-                        ? "border-emerald-200 bg-emerald-50"
-                        : "border-red-200 bg-red-50 text-red-600"
-                    }`}
-                  >
-                    <div className="flex items-center gap-2 font-medium">
-                      {result.ok ? (
-                        <CheckCircle className="size-4 text-emerald-600" />
-                      ) : (
-                        <AlertCircle className="size-4" />
-                      )}
-                      <span className={result.ok ? "text-emerald-700" : ""}>
-                        {result.msg}
-                      </span>
-                    </div>
-
-                    {result.ok && result.interviewId && (
-                      <>
-                        <div className="flex flex-col gap-3 rounded-lg border border-slate-200 bg-white p-3 sm:flex-row sm:items-center sm:justify-between">
-                          <div>
-                            <span className="text-[9px] tracking-wider text-slate-500 uppercase">
-                              Interview ID
-                            </span>
-                            <p className="font-mono text-sm font-bold text-sky-700">
-                              {result.interviewId}
-                            </p>
-                          </div>
-                          <button
-                            onClick={() =>
-                              copyToClipboard(
-                                result.interviewId!,
-                                "id-" + result.interviewId
-                              )
-                            }
-                            className="self-end rounded-lg p-1.5 transition-colors hover:bg-slate-100 sm:self-auto"
-                          >
-                            {copiedId === "id-" + result.interviewId ? (
-                              <CheckCircle className="size-4 text-emerald-600" />
-                            ) : (
-                              <Copy className="size-4 text-slate-500" />
-                            )}
-                          </button>
-                        </div>
-
-                        {result.otp && (
-                          <div className="flex flex-col gap-3 rounded-lg border border-slate-200 bg-white p-3 sm:flex-row sm:items-center sm:justify-between">
-                            <div>
-                              <span className="text-[9px] tracking-wider text-slate-500 uppercase">
-                                OTP Code
-                              </span>
-                              <p className="font-mono text-lg font-bold tracking-widest text-emerald-600">
-                                {result.otp}
-                              </p>
-                            </div>
-                            <button
-                              onClick={() =>
-                                copyToClipboard(
-                                  result.otp!,
-                                  "otp-" + result.otp
-                                )
-                              }
-                              className="self-end rounded-lg p-1.5 transition-colors hover:bg-slate-100 sm:self-auto"
-                            >
-                              {copiedId === "otp-" + result.otp ? (
-                                <CheckCircle className="size-4 text-emerald-600" />
-                              ) : (
-                                <Copy className="size-4 text-slate-500" />
-                              )}
-                            </button>
-                          </div>
-                        )}
-
-                        {result.link && (
-                          <div className="flex flex-col gap-3 rounded-lg border border-slate-200 bg-white p-3 sm:flex-row sm:items-center sm:justify-between">
-                            <div className="min-w-0 flex-1">
-                              <span className="text-[9px] tracking-wider text-slate-500 uppercase">
-                                Interview Link
-                              </span>
-                              <p className="font-mono text-[10px] break-all text-sky-700 sm:truncate">
-                                {result.link}
-                              </p>
-                            </div>
-                            <button
-                              onClick={() =>
-                                copyToClipboard(
-                                  result.link!,
-                                  "link-" + result.interviewId
-                                )
-                              }
-                              className="self-end rounded-lg p-1.5 transition-colors hover:bg-slate-100 sm:ml-2 sm:self-auto"
-                            >
-                              {copiedId === "link-" + result.interviewId ? (
-                                <CheckCircle className="size-4 text-emerald-600" />
-                              ) : (
-                                <Copy className="size-4 text-slate-500" />
-                              )}
-                            </button>
-                          </div>
-                        )}
-                      </>
-                    )}
-                  </div>
-                )}
               </div>
             </div>
           </div>
 
-          <div className="mt-6 h-full w-full lg:mt-0">
-            <div className="h-full rounded-3xl border border-sky-100 bg-white/95 p-4 shadow-[0_24px_80px_rgba(59,130,246,0.12)] sm:p-5 lg:p-6" />
+          <div className="mt-6 flex h-full w-full flex-col gap-2.5 lg:mt-0">
+            {result && result.ok && result.interviewId ? (
+              <div className="flex flex-col gap-3 rounded-3xl border border-emerald-200 bg-emerald-50 p-4 text-xs shadow-[0_24px_80px_rgba(16,185,129,0.12)] sm:p-5 lg:p-6">
+                <div className="flex items-center gap-2 font-medium text-emerald-700">
+                  <CheckCircle className="size-4 text-emerald-600" />
+                  <span>{result.msg}</span>
+                </div>
+
+                <div className="flex flex-col gap-3 rounded-lg border border-slate-200 bg-white p-3 sm:flex-row sm:items-center sm:justify-between">
+                  <div>
+                    <span className="text-[9px] tracking-wider text-slate-500 uppercase">
+                      Interview ID
+                    </span>
+                    <p className="font-mono text-sm font-bold text-sky-700">
+                      {result.interviewId}
+                    </p>
+                  </div>
+                  <button
+                    onClick={() =>
+                      copyToClipboard(
+                        result.interviewId!,
+                        "id-" + result.interviewId
+                      )
+                    }
+                    className="self-end rounded-lg p-1.5 transition-colors hover:bg-slate-100 sm:self-auto"
+                  >
+                    {copiedId === "id-" + result.interviewId ? (
+                      <CheckCircle className="size-4 text-emerald-600" />
+                    ) : (
+                      <Copy className="size-4 text-slate-500" />
+                    )}
+                  </button>
+                </div>
+
+                {result.otp && (
+                  <div className="flex flex-col gap-3 rounded-lg border border-slate-200 bg-white p-3 sm:flex-row sm:items-center sm:justify-between">
+                    <div>
+                      <span className="text-[9px] tracking-wider text-slate-500 uppercase">
+                        OTP Code
+                      </span>
+                      <p className="font-mono text-lg font-bold tracking-widest text-emerald-600">
+                        {result.otp}
+                      </p>
+                    </div>
+                    <button
+                      onClick={() =>
+                        copyToClipboard(result.otp!, "otp-" + result.otp)
+                      }
+                      className="self-end rounded-lg p-1.5 transition-colors hover:bg-slate-100 sm:self-auto"
+                    >
+                      {copiedId === "otp-" + result.otp ? (
+                        <CheckCircle className="size-4 text-emerald-600" />
+                      ) : (
+                        <Copy className="size-4 text-slate-500" />
+                      )}
+                    </button>
+                  </div>
+                )}
+
+                {result.link && (
+                  <div className="flex flex-col gap-3 rounded-lg border border-slate-200 bg-white p-3 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="min-w-0 flex-1">
+                      <span className="text-[9px] tracking-wider text-slate-500 uppercase">
+                        Interview Link
+                      </span>
+                      <p className="font-mono text-[10px] break-all text-sky-700 sm:truncate">
+                        {result.link}
+                      </p>
+                    </div>
+                    <button
+                      onClick={() =>
+                        copyToClipboard(
+                          result.link!,
+                          "link-" + result.interviewId
+                        )
+                      }
+                      className="self-end rounded-lg p-1.5 transition-colors hover:bg-slate-100 sm:ml-2 sm:self-auto"
+                    >
+                      {copiedId === "link-" + result.interviewId ? (
+                        <CheckCircle className="size-4 text-emerald-600" />
+                      ) : (
+                        <Copy className="size-4 text-slate-500" />
+                      )}
+                    </button>
+                  </div>
+                )}
+              </div>
+            ) : result && !result.ok ? (
+              <div className="flex flex-col gap-3 rounded-3xl border border-red-200 bg-red-50 p-4 text-xs text-red-600 shadow-[0_24px_80px_rgba(239,68,68,0.1)] sm:p-5 lg:p-6">
+                <div className="flex items-center gap-2 font-medium">
+                  <AlertCircle className="size-4" />
+                  <span>{result.msg}</span>
+                </div>
+              </div>
+            ) : (
+              <div className="flex flex-col gap-3 rounded-3xl border border-slate-200 bg-slate-50/70 p-4 text-xs opacity-70 shadow-[0_24px_80px_rgba(148,163,184,0.08)] sm:p-5 lg:p-6">
+                <div className="flex items-center gap-2 font-medium text-slate-400">
+                  <CheckCircle className="size-4 text-slate-300" />
+                  <span>No interview created yet</span>
+                </div>
+
+                <div className="flex flex-col gap-3 rounded-lg border border-dashed border-slate-300 bg-white/60 p-3 sm:flex-row sm:items-center sm:justify-between">
+                  <div>
+                    <span className="text-[9px] tracking-wider text-slate-400 uppercase">
+                      Interview ID
+                    </span>
+                    <p className="font-mono text-sm font-bold text-slate-300">
+                      —
+                    </p>
+                  </div>
+                  <Copy className="size-4 text-slate-300" />
+                </div>
+
+                <div className="flex flex-col gap-3 rounded-lg border border-dashed border-slate-300 bg-white/60 p-3 sm:flex-row sm:items-center sm:justify-between">
+                  <div>
+                    <span className="text-[9px] tracking-wider text-slate-400 uppercase">
+                      OTP Code
+                    </span>
+                    <p className="font-mono text-lg font-bold tracking-widest text-slate-300">
+                      ------
+                    </p>
+                  </div>
+                  <Copy className="size-4 text-slate-300" />
+                </div>
+
+                <div className="flex flex-col gap-3 rounded-lg border border-dashed border-slate-300 bg-white/60 p-3 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="min-w-0 flex-1">
+                    <span className="text-[9px] tracking-wider text-slate-400 uppercase">
+                      Interview Link
+                    </span>
+                    <p className="font-mono text-[10px] text-slate-300">
+                      Will appear here after creation
+                    </p>
+                  </div>
+                  <Copy className="size-4 text-slate-300" />
+                </div>
+              </div>
+            )}
+            <div className="flex-1 rounded-3xl border border-sky-100 bg-white/95 shadow-[0_24px_80px_rgba(59,130,246,0.12)]" />
           </div>
 
           <div className="mt-6 h-full w-full lg:mt-0">
