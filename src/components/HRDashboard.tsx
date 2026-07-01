@@ -213,7 +213,7 @@ export function HRDashboard({ onInterviewSent }: Props) {
   const TIME_OPTIONS = [15, 20, 30, 45, 60]
 
   return (
-    <div className="flex min-h-screen flex-col bg-[radial-gradient(circle_at_top,_#ecfdf5_0%,_#f6fdf9_42%,_#ffffff_100%)] text-slate-900 dark:bg-[radial-gradient(circle_at_top,_#0b1220_0%,_#0a0f1a_42%,_#05070d_100%)] dark:text-slate-100">
+    <div className="flex min-h-screen flex-col bg-[radial-gradient(circle_at_top,_#f8fafc_0%,_#f1f5f9_42%,_#ffffff_100%)] text-slate-900 dark:bg-[radial-gradient(circle_at_top,_#0b1220_0%,_#0a0f1a_42%,_#05070d_100%)] dark:text-slate-100">
       <header className="sticky top-0 z-20 flex items-center justify-between border-b border-black bg-black px-3 py-2 shadow-[0_1px_8px_rgba(15,23,42,0.04)] backdrop-blur-md sm:px-6 lg:px-8">
         <div className="flex items-center gap-3">
           <div>
@@ -440,7 +440,7 @@ export function HRDashboard({ onInterviewSent }: Props) {
                     !candidateName ||
                     selectedRounds.length === 0
                   }
-                  className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 py-3.5 text-sm font-bold text-white shadow-lg shadow-emerald-200 transition-all hover:from-emerald-700 hover:to-teal-700 disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none dark:shadow-emerald-950/40 dark:disabled:bg-slate-800 dark:disabled:text-slate-500"
+                  className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 py-3.5 text-sm font-bold text-white shadow-lg shadow-emerald-200 transition-all hover:bg-emerald-700 disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none dark:shadow-emerald-950/40 dark:disabled:bg-slate-800 dark:disabled:text-slate-500"
                 >
                   {sending ? (
                     <>
@@ -628,7 +628,7 @@ export function HRDashboard({ onInterviewSent }: Props) {
                   <button
                     onClick={handleSendMail}
                     disabled={sendingMail}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 py-3 text-xs font-bold text-white shadow-md shadow-emerald-200/70 transition-all hover:from-emerald-700 hover:to-teal-700 disabled:cursor-not-allowed disabled:opacity-60 dark:shadow-emerald-950/40"
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 py-3 text-xs font-bold text-white shadow-md shadow-emerald-200/70 transition-all hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-60 dark:shadow-emerald-950/40"
                   >
                     {sendingMail ? (
                       <>
