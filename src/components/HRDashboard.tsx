@@ -249,7 +249,7 @@ export function HRDashboard({ onInterviewSent }: Props) {
 
       <div className="flex-1 overflow-y-auto">
         <div className="w-full p-2.5 lg:grid lg:grid-cols-[43%_31%_25%] lg:items-stretch lg:gap-2.5">
-          <div className="w-full lg:sticky lg:top-2 lg:h-[calc(100vh-96px)]">
+          <div className="w-full lg:sticky lg:top-2 lg:h-[calc(100vh-80px)]">
             <div className="h-full scrollbar-none overflow-y-auto rounded-3xl border border-emerald-100 bg-white/95 p-4 shadow-[0_24px_80px_rgba(16,185,129,0.12)] sm:p-5 lg:p-6 dark:border-slate-800 dark:bg-slate-900/95 dark:shadow-[0_24px_80px_rgba(0,0,0,0.4)]">
               <div className="mb-6 flex items-start gap-3 sm:items-center">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-200 bg-emerald-100 dark:border-emerald-800/60 dark:bg-emerald-950/40">
@@ -458,7 +458,7 @@ export function HRDashboard({ onInterviewSent }: Props) {
             </div>
           </div>
 
-          <div className="mt-6 flex h-full w-full flex-col gap-2.5 lg:mt-0">
+          <div className="mt-6 flex w-full flex-col gap-2.5 lg:mt-0 lg:h-[calc(100vh-80px)]">
             {result && result.ok && result.interviewId ? (
               <div className="flex flex-col gap-3 rounded-3xl border border-slate-200 bg-white/95 p-4 text-xs shadow-[0_24px_80px_rgba(16,185,129,0.12)] sm:p-5 lg:p-6 dark:border-emerald-800/50 dark:bg-emerald-950/30 dark:shadow-[0_24px_80px_rgba(0,0,0,0.35)]">
                 <div className="flex items-center gap-2 font-medium text-emerald-700 dark:text-emerald-400">
@@ -697,7 +697,7 @@ export function HRDashboard({ onInterviewSent }: Props) {
             </div>
           </div>
 
-          <div className="mt-6 w-full lg:sticky lg:top-2 lg:mt-0 lg:h-[calc(100vh-96px)]">
+          <div className="mt-6 w-full lg:sticky lg:top-2 lg:mt-0 lg:h-[calc(100vh-80px)]">
             <div className="h-full scrollbar-none overflow-y-auto rounded-3xl border border-emerald-100 bg-white/95 p-4 shadow-[0_24px_60px_rgba(148,163,184,0.12)] sm:p-5 lg:p-6 dark:border-slate-800 dark:bg-slate-900/95 dark:shadow-[0_24px_60px_rgba(0,0,0,0.3)]">
               <h3 className="mb-3 flex items-center gap-1.5 text-[13px] font-bold text-slate-800 dark:text-slate-200">
                 <Mail className="size-3.5 text-emerald-600 dark:text-emerald-400" />
