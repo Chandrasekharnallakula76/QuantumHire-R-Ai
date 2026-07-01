@@ -43,6 +43,11 @@ export function HRDashboard({ onInterviewSent }: Props) {
     { name: string; email: string; time: string; id: string; link: string }[]
   >([])
   const [copiedId, setCopiedId] = useState("")
+  const [sendingMail, setSendingMail] = useState(false)
+  const [mailResult, setMailResult] = useState<{
+    ok: boolean
+    msg: string
+  } | null>(null)
 
   const toggleRound = (r: string) => {
     setSelectedRounds((prev) =>
@@ -54,6 +59,7 @@ export function HRDashboard({ onInterviewSent }: Props) {
     if (!candidateEmail || !candidateName) return
     setSending(true)
     setResult(null)
+    setMailResult(null)
 
     try {
       const res = await fetch(getApiUrl("/api/create-interview"), {
@@ -103,6 +109,44 @@ export function HRDashboard({ onInterviewSent }: Props) {
       })
     } finally {
       setSending(false)
+    }
+  }
+
+  const handleSendMail = async () => {
+    if (!result?.link) return
+    setSendingMail(true)
+    setMailResult(null)
+
+    try {
+      const res = await fetch(getApiUrl("/api/send-interview"), {
+        method: "POST",
+        headers: getApiHeaders({ "Content-Type": "application/json" }),
+        body: JSON.stringify({
+          candidate_email: candidateEmail,
+          candidate_name: candidateName,
+          role,
+          interview_url: result.link,
+        }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (res.ok) {
+        setMailResult({
+          ok: true,
+          msg: data.message || "Interview email sent to candidate!",
+        })
+      } else {
+        setMailResult({
+          ok: false,
+          msg: data.detail || "Failed to send interview email",
+        })
+      }
+    } catch (e: any) {
+      setMailResult({
+        ok: false,
+        msg: "Network error: " + (e.message || "Cannot reach server"),
+      })
+    } finally {
+      setSendingMail(false)
     }
   }
 
@@ -530,7 +574,84 @@ export function HRDashboard({ onInterviewSent }: Props) {
                 </div>
               </div>
             )}
-            <div className="flex-1 rounded-3xl border border-sky-100 bg-white/95 shadow-[0_24px_80px_rgba(59,130,246,0.12)]" />
+            <div className="flex-1 rounded-3xl border border-sky-100 bg-white/95 p-4 shadow-[0_24px_80px_rgba(59,130,246,0.12)] sm:p-5 lg:p-6">
+              {result?.ok && result.link ? (
+                <div className="flex flex-col gap-3">
+                  <div className="flex items-center gap-2">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-sky-200 bg-sky-100">
+                      <Mail className="size-4 text-sky-600" />
+                    </div>
+                    <div>
+                      <h4 className="text-[13px] font-bold text-slate-900">
+                        Send Interview Email
+                      </h4>
+                      <p className="text-[10px] text-slate-500">
+                        Email the link and OTP to {candidateEmail}
+                      </p>
+                    </div>
+                  </div>
+
+                  <button
+                    onClick={handleSendMail}
+                    disabled={sendingMail}
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 py-3 text-xs font-bold text-white shadow-lg shadow-sky-200 transition-all hover:from-sky-700 hover:to-blue-700 disabled:opacity-60"
+                  >
+                    {sendingMail ? (
+                      <>
+                        <Loader2 className="size-4 animate-spin" />
+                        Sending Email...
+                      </>
+                    ) : (
+                      <>
+                        <Mail className="size-4" />
+                        Send via Email
+                      </>
+                    )}
+                  </button>
+
+                  {mailResult && (
+                    <div
+                      className={`flex items-center gap-2 rounded-lg border p-3 text-[11px] font-medium ${
+                        mailResult.ok
+                          ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                          : "border-red-200 bg-red-50 text-red-600"
+                      }`}
+                    >
+                      {mailResult.ok ? (
+                        <CheckCircle className="size-4 text-emerald-600" />
+                      ) : (
+                        <AlertCircle className="size-4" />
+                      )}
+                      <span>{mailResult.msg}</span>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div className="flex flex-col gap-3 opacity-60">
+                  <div className="flex items-center gap-2">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-slate-100">
+                      <Mail className="size-4 text-slate-400" />
+                    </div>
+                    <div>
+                      <h4 className="text-[13px] font-bold text-slate-400">
+                        Send Interview Email
+                      </h4>
+                      <p className="text-[10px] text-slate-400">
+                        Create an interview first to enable sending
+                      </p>
+                    </div>
+                  </div>
+
+                  <button
+                    disabled
+                    className="flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-xl bg-slate-200 py-3 text-xs font-bold text-slate-400"
+                  >
+                    <Mail className="size-4" />
+                    Send via Email
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
 
           <div className="mt-6 h-full w-full lg:mt-0">
