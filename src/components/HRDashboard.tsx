@@ -575,25 +575,37 @@ export function HRDashboard({ onInterviewSent }: Props) {
             )}
             <div className="flex-1 rounded-3xl border border-sky-100 bg-white/95 p-4 shadow-[0_24px_80px_rgba(59,130,246,0.12)] sm:p-5 lg:p-6">
               {result?.ok && result.link ? (
-                <div className="flex flex-col gap-3">
-                  <div className="flex items-center gap-2">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-sky-200 bg-sky-100">
+                <div className="flex flex-col gap-4">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-sky-200 bg-sky-100">
                       <Mail className="size-4 text-sky-600" />
                     </div>
                     <div>
+                      <p className="text-[9px] font-bold tracking-[0.22em] text-sky-600 uppercase">
+                        Email Delivery
+                      </p>
                       <h4 className="text-[13px] font-bold text-slate-900">
                         Send Interview Email
                       </h4>
-                      <p className="text-[10px] text-slate-500">
-                        Email the link and OTP to {candidateEmail}
-                      </p>
                     </div>
+                  </div>
+
+                  <div className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5">
+                    <p className="text-[9px] font-bold tracking-wider text-slate-400 uppercase">
+                      Recipient
+                    </p>
+                    <p className="mt-0.5 truncate text-xs font-semibold text-slate-700">
+                      {candidateName}
+                    </p>
+                    <p className="truncate text-[10px] text-slate-500">
+                      {candidateEmail}
+                    </p>
                   </div>
 
                   <button
                     onClick={handleSendMail}
                     disabled={sendingMail}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 py-3 text-xs font-bold text-white shadow-lg shadow-sky-200 transition-all hover:from-sky-700 hover:to-blue-700 disabled:opacity-60"
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 py-3 text-xs font-bold text-white shadow-md shadow-sky-200/70 transition-all hover:from-sky-700 hover:to-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     {sendingMail ? (
                       <>
@@ -610,35 +622,44 @@ export function HRDashboard({ onInterviewSent }: Props) {
 
                   {mailResult && (
                     <div
-                      className={`flex items-center gap-2 rounded-lg border p-3 text-[11px] font-medium ${
+                      className={`flex items-center gap-2 rounded-xl border p-3 text-[11px] font-medium ${
                         mailResult.ok
                           ? "border-emerald-200 bg-emerald-50 text-emerald-700"
                           : "border-red-200 bg-red-50 text-red-600"
                       }`}
                     >
                       {mailResult.ok ? (
-                        <CheckCircle className="size-4 text-emerald-600" />
+                        <CheckCircle className="size-4 shrink-0 text-emerald-600" />
                       ) : (
-                        <AlertCircle className="size-4" />
+                        <AlertCircle className="size-4 shrink-0" />
                       )}
                       <span>{mailResult.msg}</span>
                     </div>
                   )}
                 </div>
               ) : (
-                <div className="flex flex-col gap-3 opacity-60">
-                  <div className="flex items-center gap-2">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-slate-100">
+                <div className="flex flex-col gap-4 opacity-60">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-slate-100">
                       <Mail className="size-4 text-slate-400" />
                     </div>
                     <div>
+                      <p className="text-[9px] font-bold tracking-[0.22em] text-slate-400 uppercase">
+                        Email Delivery
+                      </p>
                       <h4 className="text-[13px] font-bold text-slate-400">
                         Send Interview Email
                       </h4>
-                      <p className="text-[10px] text-slate-400">
-                        Create an interview first to enable sending
-                      </p>
                     </div>
+                  </div>
+
+                  <div className="rounded-xl border border-dashed border-slate-200 bg-slate-50 px-3 py-2.5">
+                    <p className="text-[9px] font-bold tracking-wider text-slate-400 uppercase">
+                      Recipient
+                    </p>
+                    <p className="mt-0.5 text-xs font-medium text-slate-400">
+                      Create an interview first to enable sending
+                    </p>
                   </div>
 
                   <button
