@@ -184,8 +184,8 @@ export function HRDashboard({ onInterviewSent }: Props) {
 
       <div className="flex-1 overflow-y-auto">
         <div className="w-full p-2.5 lg:grid lg:grid-cols-[43%_31%_25%] lg:items-stretch lg:gap-2.5">
-          <div className="w-full">
-            <div className="rounded-3xl border border-sky-100 bg-white/95 p-4 shadow-[0_24px_80px_rgba(59,130,246,0.12)] sm:p-5 lg:p-6">
+          <div className="w-full lg:sticky lg:top-2 lg:h-[calc(100vh-96px)]">
+            <div className="h-full overflow-y-auto rounded-3xl border border-sky-100 bg-white/95 p-4 shadow-[0_24px_80px_rgba(59,130,246,0.12)] sm:p-5 lg:p-6 scrollbar-none">
               <div className="mb-6 flex items-start gap-3 sm:items-center">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-sky-200 bg-sky-100">
                   <Send className="size-5 text-sky-600" />
