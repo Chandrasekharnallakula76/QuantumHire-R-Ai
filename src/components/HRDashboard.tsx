@@ -165,7 +165,7 @@ export function HRDashboard({ onInterviewSent }: Props) {
 
   return (
     <div className="flex min-h-screen flex-col bg-[radial-gradient(circle_at_top,_#eff6ff_0%,_#f8fbff_42%,_#ffffff_100%)] text-slate-900">
-      <header className="sticky top-0 z-20 flex items-center justify-between border-b border-sky-100 bg-white/92 px-4 py-3 shadow-[0_1px_8px_rgba(15,23,42,0.04)] backdrop-blur-md sm:px-6 lg:px-8">
+      <header className="sticky top-0 z-20 flex items-center justify-between border-b border-sky-100 bg-white/92 px-3 py-3 shadow-[0_1px_8px_rgba(15,23,42,0.04)] backdrop-blur-md sm:px-6 lg:px-8">
         <div className="flex items-center gap-3">
           <div className="flex h-10 items-center rounded-xl border border-sky-100 bg-sky-50/70 px-3">
             <img
@@ -183,9 +183,9 @@ export function HRDashboard({ onInterviewSent }: Props) {
       </header>
 
       <div className="flex-1 overflow-y-auto">
-        <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-5 sm:px-6 lg:flex-row lg:items-start lg:justify-center lg:gap-8 lg:p-6">
-          <div className="w-full max-w-2xl flex-1">
-            <div className="rounded-3xl border border-sky-100 bg-white/95 p-5 shadow-[0_24px_80px_rgba(59,130,246,0.12)] sm:p-6 lg:p-8">
+        <div className="w-full p-2.5 lg:grid lg:grid-cols-[43%_31%_25%] lg:items-stretch lg:gap-2.5">
+          <div className="w-full">
+            <div className="rounded-3xl border border-sky-100 bg-white/95 p-4 shadow-[0_24px_80px_rgba(59,130,246,0.12)] sm:p-5 lg:p-6">
               <div className="mb-6 flex items-start gap-3 sm:items-center">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-sky-200 bg-sky-100">
                   <Send className="size-5 text-sky-600" />
@@ -498,16 +498,24 @@ export function HRDashboard({ onInterviewSent }: Props) {
             </div>
           </div>
 
-          <div className="w-full shrink-0 self-start lg:sticky lg:top-24 lg:w-80">
-            <div className="rounded-3xl border border-sky-100 bg-white/95 p-5 shadow-[0_24px_60px_rgba(148,163,184,0.12)] sm:p-6">
-              <h3 className="mb-4 flex items-center gap-2 text-sm font-bold text-slate-800">
-                <Mail className="size-4 text-sky-600" />
+          <div className="mt-6 h-full w-full lg:mt-0">
+            <div className="h-full rounded-3xl border border-sky-100 bg-white/95 p-4 shadow-[0_24px_80px_rgba(59,130,246,0.12)] sm:p-5 lg:p-6" />
+          </div>
+
+          <div className="mt-6 h-full w-full lg:mt-0">
+            <div className="h-full rounded-2xl border border-sky-100 bg-white/95 p-4 shadow-[0_24px_60px_rgba(148,163,184,0.12)]">
+              <h3 className="mb-3 flex items-center gap-1.5 text-[13px] font-bold text-slate-800">
+                <Mail className="size-3.5 text-sky-600" />
                 Created Interviews
               </h3>
               {sentList.length === 0 ? (
-                <div className="py-12 text-center text-xs text-slate-400">
-                  <Mail className="mx-auto mb-2 size-8 opacity-30" />
-                  No interviews created yet
+                <div className="rounded-xl border border-dashed border-sky-100 bg-slate-50/80 px-5 py-8 text-center">
+                  <p className="text-[12px] font-semibold text-slate-600">
+                    No interviews created yet
+                  </p>
+                  <p className="mt-1.5 text-[10px] leading-relaxed text-slate-400">
+                    Interview records, links, and OTP details will appear here.
+                  </p>
                 </div>
               ) : (
                 <div className="flex max-h-[420px] flex-col gap-2 overflow-y-auto pr-1">
@@ -552,19 +560,48 @@ export function HRDashboard({ onInterviewSent }: Props) {
                   ))}
                 </div>
               )}
-            </div>
 
-            <div className="mt-4 flex flex-col gap-1.5 rounded-2xl border border-sky-100 bg-gradient-to-br from-sky-50 to-white p-4 text-[11px] leading-5 text-slate-600">
-              <p>
-                <strong className="text-slate-800">How it works:</strong>
-              </p>
-              <p>1. Fill in candidate details, JD, resume</p>
-              <p>2. Select interview rounds and duration</p>
-              <p>3. Click Create Interview → get link + OTP</p>
-              <p>4. Send link and OTP to candidate via your mailing system</p>
-              <p>5. Candidate consents → authenticates → takes interview</p>
-              <p>6. Results are sent to your webhook URL automatically</p>
-              <p>7. Or fetch results via GET /api/get-results/&#123;id&#125;</p>
+              <div className="my-5 h-px bg-gradient-to-r from-transparent via-sky-100 to-transparent" />
+
+              <div className="rounded-2xl border border-sky-100 bg-gradient-to-br from-sky-50 via-white to-cyan-50/60 p-4 shadow-[0_18px_50px_rgba(125,211,252,0.14)]">
+                <p className="text-[9px] font-bold tracking-[0.22em] text-sky-600 uppercase">
+                  Handoff
+                </p>
+                <h3 className="mt-1.5 text-[13px] font-bold text-slate-900">
+                  Interview Flow
+                </h3>
+                <ol className="mt-2 space-y-1.5">
+                  {[
+                    "Fill in candidate details, JD, resume",
+                    "Select interview rounds and duration",
+                    "Click Create Interview → get link + OTP",
+                    "Send link and OTP to candidate via your mailing system",
+                    "Candidate consents → authenticates → takes interview",
+                    "Results are sent to your webhook URL automatically",
+                  ].map((step, i) => (
+                    <li
+                      key={i}
+                      className="flex items-start gap-2 text-[11px] leading-relaxed text-slate-600"
+                    >
+                      <span className="mt-px flex size-4 shrink-0 items-center justify-center rounded-full bg-sky-100 text-[9px] font-bold text-sky-700">
+                        {i + 1}
+                      </span>
+                      <span>{step}</span>
+                    </li>
+                  ))}
+                  <li className="flex items-start gap-2 text-[11px] leading-relaxed text-slate-600">
+                    <span className="mt-px flex size-4 shrink-0 items-center justify-center rounded-full bg-sky-100 text-[9px] font-bold text-sky-700">
+                      7
+                    </span>
+                    <span>
+                      Or fetch results via{" "}
+                      <code className="rounded bg-slate-100 px-1 py-0.5 font-mono text-[10px] text-slate-700">
+                        GET /api/get-results/{"{id}"}
+                      </code>
+                    </span>
+                  </li>
+                </ol>
+              </div>
             </div>
           </div>
         </div>
