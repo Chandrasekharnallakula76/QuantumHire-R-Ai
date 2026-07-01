@@ -675,7 +675,7 @@ export function HRDashboard({ onInterviewSent }: Props) {
           </div>
 
           <div className="mt-6 w-full lg:sticky lg:top-2 lg:mt-0 lg:h-[calc(100vh-96px)]">
-            <div className="h-full scrollbar-none overflow-y-auto rounded-2xl border border-sky-100 bg-white/95 p-4 shadow-[0_24px_60px_rgba(148,163,184,0.12)]">
+            <div className="h-full scrollbar-none overflow-y-auto rounded-3xl border border-sky-100 bg-white/95 p-4 shadow-[0_24px_60px_rgba(148,163,184,0.12)] sm:p-5 lg:p-6">
               <h3 className="mb-3 flex items-center gap-1.5 text-[13px] font-bold text-slate-800">
                 <Mail className="size-3.5 text-sky-600" />
                 Created Interviews
