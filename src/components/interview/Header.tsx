@@ -153,8 +153,8 @@ export function Header({
           <div
             className={`flex h-9 items-center gap-1.5 rounded-xl border px-2.5 shadow-sm transition-all md:h-10 md:gap-2 md:px-3 ${
               isLastMinute
-                ? "border-red-500/40 bg-red-500/10"
-                : "border-slate-800 bg-[#0f172a]"
+                ? "border-transparent bg-red-500/10"
+                : "border-transparent bg-[#0f172a]"
             }`}
           >
             <Clock
@@ -172,8 +172,8 @@ export function Header({
             </span>
           </div>
 
-          <div className="hidden h-10 items-center gap-2 rounded-xl border border-slate-700 bg-[#0f172a] px-3 shadow-sm lg:flex">
-            <div className="flex h-6 w-6 items-center justify-center rounded-md border border-emerald-500/50 bg-emerald-500/12">
+          <div className="hidden h-10 items-center gap-2 rounded-xl border border-transparent bg-[#0f172a] px-3 shadow-sm lg:flex">
+            <div className="flex h-6 w-6 items-center justify-center rounded-md bg-emerald-500/12 shadow-[inset_0_0_0_1px_rgba(16,185,129,0.18),0_4px_10px_rgba(16,185,129,0.08)]">
               <span className="text-[10px] font-bold text-emerald-300">
                 {role?.charAt(0)}
               </span>
@@ -190,8 +190,8 @@ export function Header({
             </div>
           </div>
 
-          <div className="flex h-9 items-center gap-2 rounded-xl border border-slate-700 bg-[#0f172a] px-2 shadow-sm md:h-10 md:px-3">
-            <div className="flex h-7 w-7 items-center justify-center rounded-full border border-emerald-500/50 bg-emerald-500/12 text-[11px] font-bold text-emerald-300">
+          <div className="flex h-9 items-center gap-2 rounded-xl border border-transparent bg-[#0f172a] px-2 shadow-sm md:h-10 md:px-3">
+            <div className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-500/12 text-[11px] font-bold text-emerald-300 shadow-[inset_0_0_0_1px_rgba(16,185,129,0.18),0_4px_10px_rgba(16,185,129,0.08)]">
               {candidateInitials || <User className="size-4" />}
             </div>
 
