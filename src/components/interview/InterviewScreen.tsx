@@ -671,10 +671,10 @@ export function InterviewScreen({
         />
       </div>
       {/* ── QuantumHire Footer ────────────────────────────────────────── */}
-      <footer className="flex h-10 shrink-0 items-center justify-between border-t border-[#1e3a8a] bg-[#1e40af] px-6 text-[11px] text-white shadow-md">
+      <footer className="flex h-10 shrink-0 items-center justify-between border-t border-emerald-900/40 bg-black px-6 text-[11px] text-white shadow-md">
         <div className="flex items-center gap-1.5">
           <svg
-            className="size-3.5 text-blue-200"
+            className="size-3.5 text-emerald-300"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -693,12 +693,12 @@ export function InterviewScreen({
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-blue-100">
+          <span className="text-slate-300">
             Interview ID: {interviewId || "INT-2024-001247"}
           </span>
 
           <button
-            className="text-blue-200 transition-colors hover:text-white"
+            className="text-emerald-300 transition-colors hover:text-white"
             type="button"
             onClick={() =>
               navigator.clipboard.writeText(interviewId || "INT-2024-001247")
@@ -719,7 +719,7 @@ export function InterviewScreen({
 
         <button
           onClick={() => finishInterview()}
-          className="flex items-center gap-1 font-semibold text-red-200 transition-colors hover:text-white"
+          className="flex items-center gap-1 font-semibold text-red-300 transition-colors hover:text-white"
           type="button"
         >
           <svg

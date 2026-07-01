@@ -74,8 +74,8 @@ export function ChatRoom({
               <div
                 className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-[10px] font-bold ${
                   isRecruiter
-                    ? "border-indigo-100 bg-indigo-50 text-indigo-600"
-                    : "border-sky-100 bg-sky-50 text-sky-700"
+                    ? "border-emerald-100 bg-emerald-50 text-emerald-600"
+                    : "border-emerald-100 bg-emerald-50 text-emerald-700"
                 }`}
               >
                 {isRecruiter ? <Bot className="size-3.5" /> : "C"}
@@ -98,7 +98,7 @@ export function ChatRoom({
                   className={`rounded-2xl p-2.5 text-xs leading-relaxed whitespace-pre-wrap ${
                     isRecruiter
                       ? "rounded-tl-none border border-slate-200 bg-slate-100 text-slate-800"
-                      : "rounded-tr-none border border-sky-100 bg-sky-50 text-slate-700"
+                      : "rounded-tr-none border border-emerald-100 bg-emerald-50 text-slate-700"
                   }`}
                 >
                   {msg.text}
@@ -110,7 +110,7 @@ export function ChatRoom({
 
         {isAiTyping && (
           <div className="flex gap-2 self-start">
-            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-indigo-100 bg-indigo-50 text-indigo-600 shadow-sm">
+            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-emerald-100 bg-emerald-50 text-emerald-600 shadow-sm">
               <Sparkles className="size-3.5" />
             </div>
 
@@ -119,8 +119,8 @@ export function ChatRoom({
                 Elena AI is generating
               </span>
 
-              <div className="flex min-h-10 items-center gap-2 rounded-2xl rounded-tl-none border border-indigo-100 bg-gradient-to-r from-indigo-50 to-slate-100 px-3 py-2 text-xs text-slate-700 shadow-sm">
-                <LoaderCircle className="size-4 animate-spin text-indigo-500" />
+              <div className="flex min-h-10 items-center gap-2 rounded-2xl rounded-tl-none border border-emerald-100 bg-gradient-to-r from-emerald-50 to-slate-100 px-3 py-2 text-xs text-slate-700 shadow-sm">
+                <LoaderCircle className="size-4 animate-spin text-emerald-500" />
                 <span>Generating next response...</span>
               </div>
             </div>

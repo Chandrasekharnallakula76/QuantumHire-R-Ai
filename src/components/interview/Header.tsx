@@ -50,7 +50,7 @@ export function Header({
   })
 
   return (
-    <header className="relative z-10 w-full shrink-0 border-b border-emerald-100 bg-white shadow-[0_1px_8px_rgba(15,23,42,0.05)]">
+    <header className="relative z-10 w-full shrink-0 border-b border-emerald-900/40 bg-black shadow-[0_1px_10px_rgba(0,0,0,0.35)]">
       {/* Main Navbar */}
       <div className="flex h-[58px] w-full items-center justify-between px-3 md:px-5">
         {/* Left */}
@@ -65,11 +65,11 @@ export function Header({
         {/* Desktop Timeline */}
         <div className="absolute left-1/2 hidden w-[300px] -translate-x-1/2 lg:block">
           <div className="relative mb-1 h-3">
-            <p className="absolute top-0 left-0 text-[7px] font-semibold tracking-[0.2em] text-slate-400 uppercase">
+            <p className="absolute top-0 left-0 text-[7px] font-semibold tracking-[0.2em] text-slate-500 uppercase">
               Progress Rounds
             </p>
 
-            <span className="absolute top-0 right-0 rounded-full bg-emerald-50 px-1.5 py-0.5 text-[8px] font-bold text-emerald-700">
+            <span className="absolute top-0 right-0 rounded-full bg-emerald-500/12 px-1.5 py-0.5 text-[8px] font-bold text-emerald-300">
               {safeCurrentRound}/{safeTotalRounds}
             </span>
           </div>
@@ -77,23 +77,23 @@ export function Header({
           {isSingleRound ? (
             <div className="flex items-center pt-0.5">
               <div className="flex items-center gap-1.5">
-                <div className="flex h-5 w-5 items-center justify-center rounded-full border border-emerald-600 bg-white text-[8px] font-semibold text-emerald-700 shadow-[0_0_0_2px_rgba(5,150,105,0.12)]">
+                <div className="flex h-5 w-5 items-center justify-center rounded-full border border-emerald-500 bg-black text-[8px] font-semibold text-emerald-300 shadow-[0_0_0_2px_rgba(16,185,129,0.14)]">
                   1
                 </div>
 
-                <span className="text-[8px] font-semibold tracking-[0.14em] text-slate-400 uppercase">
+                <span className="text-[8px] font-semibold tracking-[0.14em] text-slate-500 uppercase">
                   Start
                 </span>
               </div>
 
-              <div className="mx-2 h-[1px] flex-1 bg-emerald-100" />
+              <div className="mx-2 h-[1px] flex-1 bg-emerald-900/70" />
 
               <div className="flex items-center gap-1.5">
-                <span className="text-[8px] font-semibold tracking-[0.14em] text-slate-400 uppercase">
+                <span className="text-[8px] font-semibold tracking-[0.14em] text-slate-500 uppercase">
                   Finish
                 </span>
 
-                <div className="flex h-5 w-5 items-center justify-center rounded-full border border-emerald-200 bg-white text-[8px] font-semibold text-slate-400">
+                <div className="flex h-5 w-5 items-center justify-center rounded-full border border-emerald-900 bg-black text-[8px] font-semibold text-slate-500">
                   2
                 </div>
               </div>
@@ -109,21 +109,21 @@ export function Header({
                     className={`relative z-10 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[8px] font-semibold transition-all ${
                       round.state === "done"
                         ? "border-emerald-600 bg-emerald-600 text-white"
-                        : round.state === "active"
-                          ? "border-emerald-600 bg-white text-emerald-700 shadow-[0_0_0_2px_rgba(5,150,105,0.12)]"
-                          : "border-emerald-200 bg-white text-slate-400"
+                      : round.state === "active"
+                          ? "border-emerald-500 bg-black text-emerald-300 shadow-[0_0_0_2px_rgba(16,185,129,0.14)]"
+                          : "border-emerald-900 bg-black text-slate-500"
                     }`}
                   >
                     {round.number}
                   </div>
 
                   {index < rounds.length - 1 && (
-                    <div className="h-[1px] flex-1 bg-emerald-100">
+                    <div className="h-[1px] flex-1 bg-emerald-900/70">
                       <div
                         className={`h-full transition-all ${
                           index < completedRounds
                             ? "bg-emerald-600"
-                            : "bg-emerald-100"
+                            : "bg-emerald-900/70"
                         }`}
                       />
                     </div>
@@ -141,7 +141,7 @@ export function Header({
             onClick={onMobileChatToggle}
             aria-label={isMobileChatOpen ? "Close chat" : "Open chat"}
             aria-pressed={isMobileChatOpen}
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 shadow-sm transition-colors hover:bg-slate-50 lg:hidden"
+            className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-800 bg-[#0f172a] text-slate-300 shadow-sm transition-colors hover:bg-slate-900 lg:hidden"
           >
             {isMobileChatOpen ? (
               <X className="size-4" />
@@ -153,50 +153,50 @@ export function Header({
           <div
             className={`flex h-9 items-center gap-1.5 rounded-xl border px-2.5 shadow-sm transition-all md:h-10 md:gap-2 md:px-3 ${
               isLastMinute
-                ? "border-red-200 bg-red-50"
-                : "border-slate-200 bg-white"
+                ? "border-red-500/40 bg-red-500/10"
+                : "border-slate-800 bg-[#0f172a]"
             }`}
           >
             <Clock
               className={`size-3.5 md:size-4 ${
-                isLastMinute ? "text-red-500" : "text-slate-500"
+                isLastMinute ? "text-red-400" : "text-slate-300"
               }`}
             />
 
             <span
               className={`font-mono text-xs font-bold md:text-[15px] ${
-                isLastMinute ? "text-red-600" : "text-slate-800"
+                isLastMinute ? "text-red-300" : "text-white"
               }`}
             >
               {formatTime(timeRemaining)}
             </span>
           </div>
 
-          <div className="hidden h-10 items-center gap-2 rounded-xl border border-emerald-100 bg-gradient-to-r from-emerald-50 to-white px-3 shadow-sm lg:flex">
-            <div className="flex h-6 w-6 items-center justify-center rounded-md border border-emerald-200 bg-emerald-100">
-              <span className="text-[10px] font-bold text-emerald-700">
+          <div className="hidden h-10 items-center gap-2 rounded-xl border border-slate-700 bg-[#0f172a] px-3 shadow-sm lg:flex">
+            <div className="flex h-6 w-6 items-center justify-center rounded-md border border-emerald-500/50 bg-emerald-500/12">
+              <span className="text-[10px] font-bold text-emerald-300">
                 {role?.charAt(0)}
               </span>
             </div>
 
             <div className="flex min-w-0 flex-col">
-              <span className="text-[7px] font-semibold tracking-[0.18em] text-slate-400 uppercase">
+              <span className="text-[7px] font-semibold tracking-[0.18em] text-slate-500 uppercase">
                 Position
               </span>
 
-              <span className="max-w-[150px] truncate text-[11px] font-semibold text-slate-900">
+              <span className="max-w-[150px] truncate text-[11px] font-semibold text-white">
                 {role}
               </span>
             </div>
           </div>
 
-          <div className="flex h-9 items-center gap-2 rounded-xl border border-emerald-100 bg-white px-2 shadow-sm md:h-10 md:px-3">
-            <div className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-50 text-[11px] font-bold text-emerald-700">
+          <div className="flex h-9 items-center gap-2 rounded-xl border border-slate-700 bg-[#0f172a] px-2 shadow-sm md:h-10 md:px-3">
+            <div className="flex h-7 w-7 items-center justify-center rounded-full border border-emerald-500/50 bg-emerald-500/12 text-[11px] font-bold text-emerald-300">
               {candidateInitials || <User className="size-4" />}
             </div>
 
             <div className="hidden leading-tight md:block">
-              <p className="max-w-[120px] truncate text-xs font-bold text-slate-900">
+              <p className="max-w-[120px] truncate text-xs font-bold text-white">
                 {candidateName}
               </p>
             </div>
@@ -205,13 +205,13 @@ export function Header({
       </div>
 
       {/* Mobile Rounds */}
-      <div className="border-t border-emerald-100 bg-white px-4 pt-2 pb-3 lg:hidden">
+      <div className="border-t border-emerald-900/40 bg-black px-4 pt-2 pb-3 lg:hidden">
         <div className="mb-2 flex items-center justify-between">
-          <p className="text-[8px] font-semibold tracking-[0.2em] text-slate-400 uppercase">
+          <p className="text-[8px] font-semibold tracking-[0.2em] text-slate-500 uppercase">
             Progress Rounds
           </p>
 
-          <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[9px] font-bold text-emerald-700">
+          <span className="rounded-full bg-emerald-500/12 px-2 py-0.5 text-[9px] font-bold text-emerald-300">
             {safeCurrentRound}/{safeTotalRounds}
           </span>
         </div>
@@ -219,23 +219,23 @@ export function Header({
         {isSingleRound ? (
           <div className="flex items-center">
             <div className="flex items-center gap-1.5">
-              <div className="flex h-6 w-6 items-center justify-center rounded-full border border-emerald-600 bg-white text-[9px] font-semibold text-emerald-700 shadow-[0_0_0_2px_rgba(5,150,105,0.12)]">
+              <div className="flex h-6 w-6 items-center justify-center rounded-full border border-emerald-500 bg-black text-[9px] font-semibold text-emerald-300 shadow-[0_0_0_2px_rgba(16,185,129,0.14)]">
                 1
               </div>
 
-              <span className="text-[8px] font-semibold tracking-[0.14em] text-slate-400 uppercase">
+              <span className="text-[8px] font-semibold tracking-[0.14em] text-slate-500 uppercase">
                 Start
               </span>
             </div>
 
-            <div className="mx-2 h-[1px] flex-1 bg-emerald-100" />
+            <div className="mx-2 h-[1px] flex-1 bg-emerald-900/70" />
 
             <div className="flex items-center gap-1.5">
-              <span className="text-[8px] font-semibold tracking-[0.14em] text-slate-400 uppercase">
+              <span className="text-[8px] font-semibold tracking-[0.14em] text-slate-500 uppercase">
                 Finish
               </span>
 
-              <div className="flex h-6 w-6 items-center justify-center rounded-full border border-emerald-200 bg-white text-[9px] font-semibold text-slate-400">
+              <div className="flex h-6 w-6 items-center justify-center rounded-full border border-emerald-900 bg-black text-[9px] font-semibold text-slate-500">
                 2
               </div>
             </div>
@@ -251,21 +251,21 @@ export function Header({
                   className={`relative z-10 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-[9px] font-semibold transition-all ${
                     round.state === "done"
                       ? "border-emerald-600 bg-emerald-600 text-white"
-                      : round.state === "active"
-                        ? "border-emerald-600 bg-white text-emerald-700 shadow-[0_0_0_2px_rgba(5,150,105,0.12)]"
-                        : "border-emerald-200 bg-white text-slate-400"
+                    : round.state === "active"
+                        ? "border-emerald-500 bg-black text-emerald-300 shadow-[0_0_0_2px_rgba(16,185,129,0.14)]"
+                        : "border-emerald-900 bg-black text-slate-500"
                   }`}
                 >
                   {round.number}
                 </div>
 
                 {index < rounds.length - 1 && (
-                  <div className="h-[1px] flex-1 bg-emerald-100">
+                  <div className="h-[1px] flex-1 bg-emerald-900/70">
                     <div
                       className={`h-full transition-all ${
                         index < completedRounds
                           ? "bg-emerald-600"
-                          : "bg-emerald-100"
+                          : "bg-emerald-900/70"
                       }`}
                     />
                   </div>
