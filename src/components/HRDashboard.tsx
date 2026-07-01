@@ -242,11 +242,7 @@ export function HRDashboard({ onInterviewSent }: Props) {
             className="flex h-8 w-8 items-center justify-center border border-sky-100 bg-sky-50 text-slate-600 transition-colors hover:bg-sky-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
             style={{ borderRadius: "12px" }}
           >
-            {isDark ? (
-              <Sun className="size-4" />
-            ) : (
-              <Moon className="size-4" />
-            )}
+            {isDark ? <Sun className="size-4" /> : <Moon className="size-4" />}
           </button>
         </div>
       </header>
@@ -717,7 +713,7 @@ export function HRDashboard({ onInterviewSent }: Props) {
                   </p>
                 </div>
               ) : (
-                <div className="flex h-62 scrollbar-none flex-col gap-2 overflow-y-auto pr-1">
+                <div className="flex h-53 scrollbar-none flex-col gap-2 overflow-y-auto pr-1">
                   {sentList.map((s, i) => (
                     <div
                       key={i}
@@ -780,7 +776,7 @@ export function HRDashboard({ onInterviewSent }: Props) {
                   ].map((step, i) => (
                     <li
                       key={i}
-                      className="flex items-start gap-2 text-[11px] leading-relaxed text-slate-600 dark:text-slate-400"
+                      className="flex origin-left scale-100 items-start gap-2 rounded-lg p-1 text-[10px] leading-relaxed text-slate-600 transition-all duration-200 ease-out hover:scale-105 hover:bg-sky-50 hover:text-slate-800 hover:shadow-sm dark:text-slate-400 dark:hover:bg-slate-800/60 dark:hover:text-slate-200"
                     >
                       <span className="mt-px flex size-4 shrink-0 items-center justify-center rounded-full bg-sky-100 text-[9px] font-bold text-sky-700 dark:bg-sky-900/50 dark:text-sky-300">
                         {i + 1}
@@ -788,7 +784,7 @@ export function HRDashboard({ onInterviewSent }: Props) {
                       <span>{step}</span>
                     </li>
                   ))}
-                  <li className="flex items-start gap-2 text-[11px] leading-relaxed text-slate-600 dark:text-slate-400">
+                  <li className="flex origin-left scale-100 items-start gap-2 rounded-lg p-1 text-[10px] leading-relaxed text-slate-600 transition-all duration-200 ease-out hover:scale-105 hover:bg-sky-50 hover:text-slate-800 hover:shadow-sm dark:text-slate-400 dark:hover:bg-slate-800/60 dark:hover:text-slate-200">
                     <span className="mt-px flex size-4 shrink-0 items-center justify-center rounded-full bg-sky-100 text-[9px] font-bold text-sky-700 dark:bg-sky-900/50 dark:text-sky-300">
                       7
                     </span>
