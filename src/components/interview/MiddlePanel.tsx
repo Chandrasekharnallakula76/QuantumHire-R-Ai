@@ -882,7 +882,7 @@ function VideoStreams({
   return (
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.15fr_0.75fr]">
       {/* Candidate webcam box */}
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-3.5">
         <div className="group relative min-h-[310px] overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-lg md:min-h-[390px]">
           {isCamOff ? (
             <div className="absolute inset-0 flex flex-col items-center justify-center bg-slate-100 text-slate-400 select-none">
@@ -992,7 +992,7 @@ function VideoStreams({
           <div className="relative h-28 w-28 rounded-full bg-white p-1 shadow-[0_0_0_6px_rgba(226,232,240,0.9)]">
             <div className="h-full w-full overflow-hidden rounded-full bg-slate-200">
               <Orb
-                colors={["#166534", "#bbf7d0"]}
+                colors={["#43d841", "#0c983d"]}
                 seed={1000}
                 agentState={isAiSpeaking ? "talking" : null}
               />
@@ -1467,7 +1467,7 @@ export function MiddlePanel({
   }
 
   return (
-    <main className="flex min-w-0 flex-1 flex-col gap-5 overflow-y-auto bg-slate-50 p-4 md:p-6">
+    <main className="flex min-w-0 flex-1 flex-col gap-4 overflow-y-auto bg-slate-50 p-5">
       <VideoStreams
         isCamOff={isCamOff}
         setIsCamOff={setIsCamOff}
