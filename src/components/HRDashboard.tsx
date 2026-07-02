@@ -4,6 +4,7 @@ import {
   Mail,
   User,
   Briefcase,
+  Eraser,
   CheckCircle,
   AlertCircle,
   Loader2,
@@ -21,6 +22,7 @@ interface Props {
 }
 
 export function HRDashboard({ onInterviewSent }: Props) {
+  const defaultRounds = ["psychometrics", "softskills", "resume", "jd"]
   const { theme, setTheme } = useTheme()
   const isDark = theme === "dark"
   const [candidateEmail, setCandidateEmail] = useState("")
@@ -30,12 +32,7 @@ export function HRDashboard({ onInterviewSent }: Props) {
   const [resumeText, setResumeText] = useState("")
   const [timeMinutes, setTimeMinutes] = useState(30)
   const [webhookUrl, setWebhookUrl] = useState("")
-  const [selectedRounds, setSelectedRounds] = useState<string[]>([
-    "psychometrics",
-    "softskills",
-    "resume",
-    "jd",
-  ])
+  const [selectedRounds, setSelectedRounds] = useState<string[]>(defaultRounds)
   const [sending, setSending] = useState(false)
   const [result, setResult] = useState<{
     ok: boolean
@@ -58,6 +55,20 @@ export function HRDashboard({ onInterviewSent }: Props) {
     setSelectedRounds((prev) =>
       prev.includes(r) ? prev.filter((x) => x !== r) : [...prev, r]
     )
+  }
+
+  const handleClearForm = () => {
+    setCandidateEmail("")
+    setCandidateName("")
+    setRole("General")
+    setJobDescription("")
+    setResumeText("")
+    setTimeMinutes(30)
+    setWebhookUrl("")
+    setSelectedRounds(defaultRounds)
+    setResult(null)
+    setMailResult(null)
+    setCopiedId("")
   }
 
   const handleSend = async () => {
@@ -94,7 +105,11 @@ export function HRDashboard({ onInterviewSent }: Props) {
           {
             name: candidateName,
             email: candidateEmail,
-            time: new Date().toLocaleTimeString(),
+            time: new Date().toLocaleTimeString("en-US", {
+              hour: "numeric",
+              minute: "2-digit",
+              hour12: true,
+            }),
             id: data.interview_id,
             link: data.interview_link,
           },
@@ -251,18 +266,29 @@ export function HRDashboard({ onInterviewSent }: Props) {
         <div className="w-full p-2.5 lg:grid lg:grid-cols-[43%_31%_25%] lg:items-stretch lg:gap-2.5">
           <div className="w-full lg:sticky lg:top-2 lg:h-[calc(100vh-80px)]">
             <div className="h-full scrollbar-none overflow-y-auto rounded-3xl border border-emerald-100 bg-white/95 p-4 shadow-[0_24px_80px_rgba(16,185,129,0.12)] sm:p-5 lg:p-6 dark:border-slate-800 dark:bg-slate-900/95 dark:shadow-[0_24px_80px_rgba(0,0,0,0.4)]">
-              <div className="mb-6 flex items-start gap-3 sm:items-center">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-200 bg-emerald-100 dark:border-emerald-800/60 dark:bg-emerald-950/40">
-                  <Send className="size-5 text-emerald-600 dark:text-emerald-400" />
+              <div className="mb-6 flex items-start justify-between gap-3 sm:items-center">
+                <div className="flex items-start gap-3 sm:items-center">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-200 bg-emerald-100 dark:border-emerald-800/60 dark:bg-emerald-950/40">
+                    <Send className="size-5 text-emerald-600 dark:text-emerald-400" />
+                  </div>
+                  <div>
+                    <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
+                      Create Interview
+                    </h2>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                      Configure AI interview with JD, resume, rounds and timing
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
-                    Create Interview
-                  </h2>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                    Configure AI interview with JD, resume, rounds and timing
-                  </p>
-                </div>
+                <button
+                  type="button"
+                  onClick={handleClearForm}
+                  aria-label="Clear interview form"
+                  title="Clear form"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500 transition-all hover:border-red-200 hover:bg-red-50 hover:text-red-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400 dark:hover:border-red-800/50 dark:hover:bg-red-950/30 dark:hover:text-red-400"
+                >
+                  <Eraser className="size-4" />
+                </button>
               </div>
 
               <div className="flex flex-col gap-4">
