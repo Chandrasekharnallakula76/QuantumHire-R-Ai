@@ -144,7 +144,7 @@ export function OTPVerification({ onVerified }: Props) {
       <div className="relative w-full max-w-md">
         <div className="mb-8 flex items-center justify-center">
           <img
-            src="/logo-light.png"
+            src="/logos-light.png"
             alt="QuantumHire Interview Verification Portal"
             className="h-14 w-auto object-contain"
           />
